@@ -1,66 +1,66 @@
 {
   "date": "2026-11-30",
-  "updated_at": "2026-11-30T10:02:57.472+09:00",
+  "updated_at": "2026-11-30T19:58:36.689+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "ウォリアーズ 対 クリッパーズ",
-      "category": "スポーツ",
-      "volume_approx": "200+"
+      "keyword": "銀だこ",
+      "category": "グルメ",
+      "volume_approx": "1000+"
     },
     {
       "rank": 2,
-      "keyword": "政治資金パーティー",
-      "category": "社会・ニュース",
-      "volume_approx": "2000+"
+      "keyword": "アイリット モカ",
+      "category": "エンタメ",
+      "volume_approx": "500+"
     },
     {
       "rank": 3,
-      "keyword": "海苔弁当",
-      "category": "グルメ",
+      "keyword": "馬喰町 人身事故",
+      "category": "社会・ニュース",
       "volume_approx": "200+"
     },
     {
       "rank": 4,
-      "keyword": "ルイス・アラエス",
-      "category": "スポーツ",
-      "volume_approx": "100+"
+      "keyword": "裁量労働制",
+      "category": "社会・ニュース",
+      "volume_approx": "500+"
     },
     {
       "rank": 5,
-      "keyword": "テラドローン 株価",
-      "category": "経済・投資",
-      "volume_approx": "200+"
+      "keyword": "ノロウイルス",
+      "category": "社会・ニュース",
+      "volume_approx": "500+"
     },
     {
       "rank": 6,
-      "keyword": "ちゃんみな",
-      "category": "エンタメ",
-      "volume_approx": "2000+"
+      "keyword": "武尊と川口葵",
+      "category": "スポーツ",
+      "volume_approx": "200+"
     },
     {
       "rank": 7,
-      "keyword": "アンダーソン・エスピノーザ",
-      "category": "スポーツ",
+      "keyword": "dqm4",
+      "category": "テクノロジー",
       "volume_approx": "100+"
     },
     {
       "rank": 8,
-      "keyword": "工藤公康",
+      "keyword": "松島輝空",
       "category": "スポーツ",
-      "volume_approx": "5000+"
+      "volume_approx": "2000+"
     },
     {
       "rank": 9,
-      "keyword": "松岡朱里",
-      "category": "エンタメ",
-      "volume_approx": "1000+"
+      "keyword": "住宅ローン金利",
+      "category": "経済・投資",
+      "volume_approx": "500+"
     },
     {
       "rank": 10,
-      "keyword": "スペースx",
+      "keyword": "インターネットイニシアティブ",
       "category": "テクノロジー",
-      "volume_approx": "500+"
+      "volume_approx": "200+"
     }
   ]
 }
