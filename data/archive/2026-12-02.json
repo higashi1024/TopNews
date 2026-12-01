@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-02",
+  "updated_at": "2026-12-02T00:12:12.514+09:00",
+  "trends": [
+    {
+      "rank": 1,
+      "keyword": "コナン",
+      "category": "エンタメ",
+      "volume_approx": "500+"
+    },
+    {
+      "rank": 2,
+      "keyword": "chanel",
+      "category": "エンタメ",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 3,
+      "keyword": "hikakin",
+      "category": "エンタメ",
+      "volume_approx": "500+"
+    },
+    {
+      "rank": 4,
+      "keyword": "紅白",
+      "category": "エンタメ",
+      "volume_approx": "2000+"
+    },
+    {
+      "rank": 5,
+      "keyword": "フジテレビ",
+      "category": "エンタメ",
+      "volume_approx": "2000+"
+    },
+    {
+      "rank": 6,
+      "keyword": "星のカービィ ワールドビヨンド",
+      "category": "テクノロジー",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 7,
+      "keyword": "ボーカル",
+      "category": "エンタメ",
+      "volume_approx": "500+"
+    },
+    {
+      "rank": 8,
+      "keyword": "レインボー池田 結婚",
+      "category": "エンタメ",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 9,
+      "keyword": "今永昇太 移籍",
+      "category": "スポーツ",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 10,
+      "keyword": "ラヴィット",
+      "category": "エンタメ",
+      "volume_approx": "500+"
+    }
+  ]
+}
