@@ -1,66 +1,66 @@
 {
   "date": "2026-12-06",
-  "updated_at": "2026-12-06T10:26:27.449+09:00",
+  "updated_at": "2026-12-06T18:50:02.282+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "山口那津男",
-      "category": "社会・ニュース",
+      "keyword": "ユネスコ無形文化遺産",
+      "category": "ライフスタイル",
       "volume_approx": "200+"
     },
     {
       "rank": 2,
-      "keyword": "ヤッホイ",
+      "keyword": "伊達政宗",
       "category": "エンタメ",
-      "volume_approx": "200+"
+      "volume_approx": "500+"
     },
     {
       "rank": 3,
-      "keyword": "重体",
-      "category": "社会・ニュース",
+      "keyword": "石川みなみ",
+      "category": "エンタメ",
       "volume_approx": "200+"
     },
     {
       "rank": 4,
-      "keyword": "チンギス",
-      "category": "エンタメ",
+      "keyword": "菊池雄星",
+      "category": "スポーツ",
       "volume_approx": "200+"
     },
     {
       "rank": 5,
-      "keyword": "イープラス",
+      "keyword": "日産 スカイライン 新型",
       "category": "テクノロジー",
-      "volume_approx": "500+"
+      "volume_approx": "5000+"
     },
     {
       "rank": 6,
-      "keyword": "netflix",
-      "category": "テクノロジー",
-      "volume_approx": "1000+"
+      "keyword": "ユーロ円",
+      "category": "経済・投資",
+      "volume_approx": "200+"
     },
     {
       "rank": 7,
-      "keyword": "それsnow manに やらせ て下さい",
-      "category": "エンタメ",
-      "volume_approx": "100+"
-    },
-    {
-      "rank": 8,
-      "keyword": "福士蒼汰",
-      "category": "エンタメ",
-      "volume_approx": "1000+"
-    },
-    {
-      "rank": 9,
-      "keyword": "吉田正尚",
+      "keyword": "鳥取 対 鹿児島",
       "category": "スポーツ",
       "volume_approx": "1000+"
     },
     {
-      "rank": 10,
-      "keyword": "小林鷹之",
+      "rank": 8,
+      "keyword": "広島 土砂崩れ",
       "category": "社会・ニュース",
+      "volume_approx": "500+"
+    },
+    {
+      "rank": 9,
+      "keyword": "前田健太",
+      "category": "スポーツ",
       "volume_approx": "200+"
+    },
+    {
+      "rank": 10,
+      "keyword": "豊臣兄弟 最終回",
+      "category": "エンタメ",
+      "volume_approx": "1000+"
     }
   ]
 }
