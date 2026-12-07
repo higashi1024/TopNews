@@ -1,66 +1,66 @@
 {
   "date": "2026-12-07",
-  "updated_at": "2026-12-07T03:29:10.830+09:00",
+  "updated_at": "2026-12-07T09:54:20.515+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "athletic bilbao vs real madrid standings",
-      "category": "スポーツ",
+      "keyword": "国立科学博物館",
+      "category": "社会・ニュース",
       "volume_approx": "200+"
     },
     {
       "rank": 2,
-      "keyword": "ユヴェントス 対 ウディネーゼ",
-      "category": "スポーツ",
-      "volume_approx": "100+"
-    },
-    {
-      "rank": 3,
-      "keyword": "野田クリスタル",
+      "keyword": "マーク ウォルター",
       "category": "エンタメ",
       "volume_approx": "500+"
     },
     {
+      "rank": 3,
+      "keyword": "メタプラネット 株価",
+      "category": "経済・投資",
+      "volume_approx": "200+"
+    },
+    {
       "rank": 4,
-      "keyword": "la liga",
-      "category": "スポーツ",
-      "volume_approx": "100+"
+      "keyword": "津波",
+      "category": "社会・ニュース",
+      "volume_approx": "200+"
     },
     {
       "rank": 5,
-      "keyword": "ルカ・ウィリアムズ=バーネット",
+      "keyword": "三国競艇",
       "category": "スポーツ",
       "volume_approx": "200+"
     },
     {
       "rank": 6,
-      "keyword": "レアルマドリード",
-      "category": "スポーツ",
+      "keyword": "画像",
+      "category": "ライフスタイル",
       "volume_approx": "200+"
     },
     {
       "rank": 7,
-      "keyword": "レアル",
-      "category": "スポーツ",
+      "keyword": "自然災害",
+      "category": "社会・ニュース",
       "volume_approx": "200+"
     },
     {
       "rank": 8,
-      "keyword": "中村敬斗",
-      "category": "スポーツ",
-      "volume_approx": "500+"
+      "keyword": "フォートナイトアイテムショップ",
+      "category": "エンタメ",
+      "volume_approx": "200+"
     },
     {
       "rank": 9,
-      "keyword": "vta",
+      "keyword": "朝日新聞社",
       "category": "社会・ニュース",
       "volume_approx": "200+"
     },
     {
       "rank": 10,
-      "keyword": "仮面ライダー",
-      "category": "エンタメ",
-      "volume_approx": "200+"
+      "keyword": "インフルエンザ 流行",
+      "category": "社会・ニュース",
+      "volume_approx": "100+"
     }
   ]
 }
