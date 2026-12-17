@@ -1,66 +1,66 @@
 {
   "date": "2026-12-17",
-  "updated_at": "2026-12-17T07:02:21.083+09:00",
+  "updated_at": "2026-12-17T11:58:43.202+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "プロレス大賞",
-      "category": "スポーツ",
-      "volume_approx": "100+"
+      "keyword": "トランプ g20",
+      "category": "社会・ニュース",
+      "volume_approx": "200+"
     },
     {
       "rank": 2,
-      "keyword": "ナポリ 対 フィオレンティーナ",
-      "category": "スポーツ",
-      "volume_approx": "100+"
+      "keyword": "クラウドファンディング",
+      "category": "経済・投資",
+      "volume_approx": "200+"
     },
     {
       "rank": 3,
-      "keyword": "北口榛花",
+      "keyword": "セルティックス 対 ウィザーズ",
       "category": "スポーツ",
       "volume_approx": "100+"
     },
     {
       "rank": 4,
-      "keyword": "りあす丸",
-      "category": "社会・ニュース",
+      "keyword": "ピストンズ 対 サンズ",
+      "category": "スポーツ",
       "volume_approx": "100+"
     },
     {
       "rank": 5,
-      "keyword": "トランプ",
-      "category": "社会・ニュース",
+      "keyword": "geminiエージェント",
+      "category": "テクノロジー",
       "volume_approx": "100+"
     },
     {
       "rank": 6,
-      "keyword": "今日の天気は",
+      "keyword": "世田谷ボロ市",
       "category": "ライフスタイル",
-      "volume_approx": "2000+"
+      "volume_approx": "500+"
     },
     {
       "rank": 7,
-      "keyword": "前橋 天気",
-      "category": "ライフスタイル",
-      "volume_approx": "100+"
+      "keyword": "フランス",
+      "category": "社会・ニュース",
+      "volume_approx": "200+"
     },
     {
       "rank": 8,
-      "keyword": "weather",
-      "category": "ライフスタイル",
-      "volume_approx": "2000+"
+      "keyword": "本塁打",
+      "category": "スポーツ",
+      "volume_approx": "200+"
     },
     {
       "rank": 9,
-      "keyword": "palace vs sunderland",
-      "category": "スポーツ",
+      "keyword": "おん祭り",
+      "category": "ライフスタイル",
       "volume_approx": "100+"
     },
     {
       "rank": 10,
-      "keyword": "copa del rey",
-      "category": "スポーツ",
-      "volume_approx": "100+"
+      "keyword": "半導体",
+      "category": "テクノロジー",
+      "volume_approx": "1000+"
     }
   ]
 }
