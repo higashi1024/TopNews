@@ -1,66 +1,66 @@
 {
   "date": "2026-12-19",
-  "updated_at": "2026-12-19T07:36:50.912+09:00",
+  "updated_at": "2026-12-19T10:51:57.748+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "水沢林太郎",
+      "keyword": "歩道",
       "category": "社会・ニュース",
-      "volume_approx": "200+"
+      "volume_approx": "500+"
     },
     {
       "rank": 2,
-      "keyword": "海上自衛隊",
-      "category": "社会・ニュース",
-      "volume_approx": "100+"
+      "keyword": "台風の目",
+      "category": "エンタメ",
+      "volume_approx": "1000+"
     },
     {
       "rank": 3,
-      "keyword": "ファミリーマート",
-      "category": "社会・ニュース",
+      "keyword": "磯村勇斗",
+      "category": "エンタメ",
       "volume_approx": "200+"
     },
     {
       "rank": 4,
-      "keyword": "ナスダック総合指数",
-      "category": "経済・投資",
+      "keyword": "平祐奈",
+      "category": "エンタメ",
       "volume_approx": "1000+"
     },
     {
       "rank": 5,
-      "keyword": "アンソロピック",
-      "category": "テクノロジー",
-      "volume_approx": "100+"
+      "keyword": "柳楽優弥",
+      "category": "エンタメ",
+      "volume_approx": "200+"
     },
     {
       "rank": 6,
-      "keyword": "定松勇樹",
+      "keyword": "セルティックス 対 ジャズ",
       "category": "スポーツ",
-      "volume_approx": "2000+"
+      "volume_approx": "100+"
     },
     {
       "rank": 7,
-      "keyword": "lecce vs inter",
+      "keyword": "ボランチ",
       "category": "スポーツ",
       "volume_approx": "100+"
     },
     {
       "rank": 8,
-      "keyword": "ロックアウト",
-      "category": "経済・投資",
+      "keyword": "金正恩",
+      "category": "社会・ニュース",
       "volume_approx": "200+"
     },
     {
       "rank": 9,
-      "keyword": "投資",
-      "category": "経済・投資",
-      "volume_approx": "200+"
+      "keyword": "永野猛蔵",
+      "category": "スポーツ",
+      "volume_approx": "2000+"
     },
     {
       "rank": 10,
-      "keyword": "チ・チャンウク",
-      "category": "エンタメ",
-      "volume_approx": "2000+"
+      "keyword": "九里亜蓮",
+      "category": "スポーツ",
+      "volume_approx": "500+"
     }
   ]
 }
