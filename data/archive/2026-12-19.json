@@ -1,66 +1,66 @@
 {
   "date": "2026-12-19",
-  "updated_at": "2026-12-19T16:24:41.443+09:00",
+  "updated_at": "2026-12-19T22:48:41.925+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "熱海富士 朔太郎",
+      "keyword": "全豪オープン",
       "category": "スポーツ",
-      "volume_approx": "100+"
+      "volume_approx": "200+"
     },
     {
       "rank": 2,
-      "keyword": "日本ハンドボールリーグ",
-      "category": "スポーツ",
-      "volume_approx": "100+"
+      "keyword": "田中卓志",
+      "category": "エンタメ",
+      "volume_approx": "200+"
     },
     {
       "rank": 3,
-      "keyword": "大村ボートレース",
-      "category": "スポーツ",
-      "volume_approx": "2000+"
+      "keyword": "三井住友",
+      "category": "経済・投資",
+      "volume_approx": "200+"
     },
     {
       "rank": 4,
-      "keyword": "三遠ネオフェニックス",
-      "category": "スポーツ",
-      "volume_approx": "100+"
+      "keyword": "アベマ",
+      "category": "エンタメ",
+      "volume_approx": "200+"
     },
     {
       "rank": 5,
-      "keyword": "セバスティアン・アレー",
+      "keyword": "ブライアン・ノーマン・ジュニア",
       "category": "スポーツ",
-      "volume_approx": "100+"
+      "volume_approx": "200+"
     },
     {
       "rank": 6,
-      "keyword": "sbi 不正 アクセス",
-      "category": "テクノロジー",
-      "volume_approx": "1000+"
+      "keyword": "今田耕司",
+      "category": "エンタメ",
+      "volume_approx": "100+"
     },
     {
       "rank": 7,
-      "keyword": "川崎競輪",
-      "category": "スポーツ",
-      "volume_approx": "100+"
-    },
-    {
-      "rank": 8,
-      "keyword": "横浜スタジアム",
-      "category": "スポーツ",
-      "volume_approx": "100+"
-    },
-    {
-      "rank": 9,
-      "keyword": "ジョイフルニュース",
-      "category": "スポーツ",
+      "keyword": "hulu",
+      "category": "エンタメ",
       "volume_approx": "1000+"
     },
     {
-      "rank": 10,
-      "keyword": "カズレーザー",
+      "rank": 8,
+      "keyword": "フールー",
       "category": "エンタメ",
-      "volume_approx": "100+"
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 9,
+      "keyword": "ヤーレンズ",
+      "category": "エンタメ",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 10,
+      "keyword": "ちゃんみな",
+      "category": "エンタメ",
+      "volume_approx": "2000+"
     }
   ]
 }
