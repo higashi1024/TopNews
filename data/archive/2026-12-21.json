@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-21",
+  "updated_at": "2026-12-21T01:45:49.705+09:00",
+  "trends": [
+    {
+      "rank": 1,
+      "keyword": "ブンデスリーガ",
+      "category": "スポーツ",
+      "volume_approx": "5000+"
+    },
+    {
+      "rank": 2,
+      "keyword": "アル・ナスル 対 アル・ホロード・クラブ",
+      "category": "スポーツ",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 3,
+      "keyword": "coach",
+      "category": "スポーツ",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 4,
+      "keyword": "al-nassr vs al kholood",
+      "category": "スポーツ",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 5,
+      "keyword": "arsenal vs man utd",
+      "category": "スポーツ",
+      "volume_approx": "1000+"
+    },
+    {
+      "rank": 6,
+      "keyword": "リール サッカー",
+      "category": "スポーツ",
+      "volume_approx": "500+"
+    },
+    {
+      "rank": 7,
+      "keyword": "ワンピース 1202",
+      "category": "エンタメ",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 8,
+      "keyword": "芸能人格付けチェック",
+      "category": "エンタメ",
+      "volume_approx": "1000+"
+    },
+    {
+      "rank": 9,
+      "keyword": "伊東純也",
+      "category": "スポーツ",
+      "volume_approx": "500+"
+    },
+    {
+      "rank": 10,
+      "keyword": "sunderland vs palace",
+      "category": "スポーツ",
+      "volume_approx": "100+"
+    }
+  ]
+}
