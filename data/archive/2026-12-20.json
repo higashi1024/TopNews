@@ -1,65 +1,65 @@
 {
   "date": "2026-12-20",
-  "updated_at": "2026-12-20T14:52:08.251+09:00",
+  "updated_at": "2026-12-20T20:35:09.314+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "水口 湧 斗",
-      "category": "スポーツ",
-      "volume_approx": "500+"
-    },
-    {
-      "rank": 2,
-      "keyword": "君島 十和子",
-      "category": "ライフスタイル",
-      "volume_approx": "200+"
-    },
-    {
-      "rank": 3,
-      "keyword": "川口春奈",
+      "keyword": "ちゃんみな",
       "category": "エンタメ",
       "volume_approx": "2000+"
     },
     {
+      "rank": 2,
+      "keyword": "庄司",
+      "category": "エンタメ",
+      "volume_approx": "500+"
+    },
+    {
+      "rank": 3,
+      "keyword": "ミキ 芸人",
+      "category": "エンタメ",
+      "volume_approx": "500+"
+    },
+    {
       "rank": 4,
-      "keyword": "死体遺棄",
+      "keyword": "八千代市議会議員選挙",
+      "category": "社会・ニュース",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 5,
+      "keyword": "ジョックロック 芸人",
+      "category": "エンタメ",
+      "volume_approx": "500+"
+    },
+    {
+      "rank": 6,
+      "keyword": "カップヌードル",
+      "category": "グルメ",
+      "volume_approx": "500+"
+    },
+    {
+      "rank": 7,
+      "keyword": "milk",
       "category": "社会・ニュース",
       "volume_approx": "500+"
     },
     {
-      "rank": 5,
-      "keyword": "甲子園ボウル 中継",
+      "rank": 8,
+      "keyword": "森脇健児",
       "category": "スポーツ",
       "volume_approx": "200+"
     },
     {
-      "rank": 6,
-      "keyword": "達孝太",
-      "category": "スポーツ",
-      "volume_approx": "100+"
-    },
-    {
-      "rank": 7,
-      "keyword": "インフィニティウォー",
-      "category": "エンタメ",
-      "volume_approx": "100+"
-    },
-    {
-      "rank": 8,
-      "keyword": "平成ノブシコブシ",
-      "category": "エンタメ",
-      "volume_approx": "100+"
-    },
-    {
       "rank": 9,
-      "keyword": "tver",
-      "category": "エンタメ",
-      "volume_approx": "2000+"
+      "keyword": "車両火災",
+      "category": "社会・ニュース",
+      "volume_approx": "200+"
     },
     {
       "rank": 10,
-      "keyword": "プレミアリーグファイナル",
-      "category": "スポーツ",
+      "keyword": "あるじゃん",
+      "category": "エンタメ",
       "volume_approx": "200+"
     }
   ]
