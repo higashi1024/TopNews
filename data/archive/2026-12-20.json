@@ -1,66 +1,66 @@
 {
   "date": "2026-12-20",
-  "updated_at": "2026-12-20T06:51:28.697+09:00",
+  "updated_at": "2026-12-20T09:25:17.641+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "ジェラール・マルティン",
-      "category": "スポーツ",
-      "volume_approx": "100+"
+      "keyword": "逮捕",
+      "category": "社会・ニュース",
+      "volume_approx": "1000+"
     },
     {
       "rank": 2,
-      "keyword": "いろはの恋は時代をかける",
+      "keyword": "中野英雄",
+      "category": "エンタメ",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 3,
+      "keyword": "チ・チャンウク",
       "category": "エンタメ",
       "volume_approx": "100+"
     },
     {
-      "rank": 3,
-      "keyword": "weather",
+      "rank": 4,
+      "keyword": "落合博満",
+      "category": "スポーツ",
+      "volume_approx": "2000+"
+    },
+    {
+      "rank": 5,
+      "keyword": "仲野太賀",
+      "category": "エンタメ",
+      "volume_approx": "2000+"
+    },
+    {
+      "rank": 6,
+      "keyword": "竹丸和幸",
+      "category": "スポーツ",
+      "volume_approx": "500+"
+    },
+    {
+      "rank": 7,
+      "keyword": "正木智也",
+      "category": "スポーツ",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 8,
+      "keyword": "陸上自衛隊 松本駐屯地",
       "category": "社会・ニュース",
       "volume_approx": "2000+"
     },
     {
-      "rank": 4,
-      "keyword": "気象庁",
-      "category": "社会・ニュース",
-      "volume_approx": "20000+"
-    },
-    {
-      "rank": 5,
-      "keyword": "アメダス",
-      "category": "社会・ニュース",
-      "volume_approx": "200+"
-    },
-    {
-      "rank": 6,
-      "keyword": "ボーンマス 対 コヴェントリー・シティfc",
-      "category": "スポーツ",
-      "volume_approx": "100+"
-    },
-    {
-      "rank": 7,
-      "keyword": "東海道新幹線",
-      "category": "社会・ニュース",
-      "volume_approx": "100+"
-    },
-    {
-      "rank": 8,
-      "keyword": "ps5",
-      "category": "テクノロジー",
-      "volume_approx": "100+"
-    },
-    {
       "rank": 9,
-      "keyword": "バルサ",
-      "category": "スポーツ",
-      "volume_approx": "100+"
+      "keyword": "住宅ローン",
+      "category": "経済・投資",
+      "volume_approx": "1000+"
     },
     {
       "rank": 10,
-      "keyword": "河合 郁 人 コンプライアンス 違反",
-      "category": "エンタメ",
-      "volume_approx": "5000+"
+      "keyword": "唐津競艇",
+      "category": "スポーツ",
+      "volume_approx": "200+"
     }
   ]
 }
