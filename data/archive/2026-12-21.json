@@ -1,66 +1,66 @@
 {
   "date": "2026-12-21",
-  "updated_at": "2026-12-21T01:45:49.705+09:00",
+  "updated_at": "2026-12-21T05:25:50.683+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "ブンデスリーガ",
-      "category": "スポーツ",
-      "volume_approx": "5000+"
+      "keyword": "自動車重量税",
+      "category": "経済・投資",
+      "volume_approx": "100+"
     },
     {
       "rank": 2,
-      "keyword": "アル・ナスル 対 アル・ホロード・クラブ",
-      "category": "スポーツ",
-      "volume_approx": "100+"
-    },
-    {
-      "rank": 3,
-      "keyword": "coach",
-      "category": "スポーツ",
-      "volume_approx": "100+"
-    },
-    {
-      "rank": 4,
-      "keyword": "al-nassr vs al kholood",
+      "keyword": "klasemen arsenal vs manchester united f.c.",
       "category": "スポーツ",
       "volume_approx": "200+"
     },
     {
-      "rank": 5,
-      "keyword": "arsenal vs man utd",
+      "rank": 3,
+      "keyword": "ブライトン・アンド・ホーヴ・アルビオンfc 対 イプスウィッチ・タウンfc",
       "category": "スポーツ",
-      "volume_approx": "1000+"
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 4,
+      "keyword": "運行情報",
+      "category": "社会・ニュース",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 5,
+      "keyword": "プレミアリーグ 順位",
+      "category": "スポーツ",
+      "volume_approx": "200+"
     },
     {
       "rank": 6,
-      "keyword": "リール サッカー",
-      "category": "スポーツ",
-      "volume_approx": "500+"
+      "keyword": "mu",
+      "category": "テクノロジー",
+      "volume_approx": "100+"
     },
     {
       "rank": 7,
-      "keyword": "ワンピース 1202",
+      "keyword": "益若つばさ",
       "category": "エンタメ",
-      "volume_approx": "100+"
+      "volume_approx": "200+"
     },
     {
       "rank": 8,
-      "keyword": "芸能人格付けチェック",
-      "category": "エンタメ",
-      "volume_approx": "1000+"
+      "keyword": "ウニオン・ベルリン 対 ホッフェンハイム",
+      "category": "スポーツ",
+      "volume_approx": "200+"
     },
     {
       "rank": 9,
-      "keyword": "伊東純也",
+      "keyword": "arsenal đấu với man utd",
       "category": "スポーツ",
-      "volume_approx": "500+"
+      "volume_approx": "200+"
     },
     {
       "rank": 10,
-      "keyword": "sunderland vs palace",
+      "keyword": "ブンデスリーガ",
       "category": "スポーツ",
-      "volume_approx": "100+"
+      "volume_approx": "2000+"
     }
   ]
 }
