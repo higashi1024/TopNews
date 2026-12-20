@@ -1,64 +1,64 @@
 {
   "date": "2026-12-20",
-  "updated_at": "2026-12-20T09:25:17.641+09:00",
+  "updated_at": "2026-12-20T14:52:08.251+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "逮捕",
-      "category": "社会・ニュース",
-      "volume_approx": "1000+"
-    },
-    {
-      "rank": 2,
-      "keyword": "中野英雄",
-      "category": "エンタメ",
-      "volume_approx": "200+"
-    },
-    {
-      "rank": 3,
-      "keyword": "チ・チャンウク",
-      "category": "エンタメ",
-      "volume_approx": "100+"
-    },
-    {
-      "rank": 4,
-      "keyword": "落合博満",
-      "category": "スポーツ",
-      "volume_approx": "2000+"
-    },
-    {
-      "rank": 5,
-      "keyword": "仲野太賀",
-      "category": "エンタメ",
-      "volume_approx": "2000+"
-    },
-    {
-      "rank": 6,
-      "keyword": "竹丸和幸",
+      "keyword": "水口 湧 斗",
       "category": "スポーツ",
       "volume_approx": "500+"
     },
     {
-      "rank": 7,
-      "keyword": "正木智也",
+      "rank": 2,
+      "keyword": "君島 十和子",
+      "category": "ライフスタイル",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 3,
+      "keyword": "川口春奈",
+      "category": "エンタメ",
+      "volume_approx": "2000+"
+    },
+    {
+      "rank": 4,
+      "keyword": "死体遺棄",
+      "category": "社会・ニュース",
+      "volume_approx": "500+"
+    },
+    {
+      "rank": 5,
+      "keyword": "甲子園ボウル 中継",
       "category": "スポーツ",
       "volume_approx": "200+"
     },
     {
+      "rank": 6,
+      "keyword": "達孝太",
+      "category": "スポーツ",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 7,
+      "keyword": "インフィニティウォー",
+      "category": "エンタメ",
+      "volume_approx": "100+"
+    },
+    {
       "rank": 8,
-      "keyword": "陸上自衛隊 松本駐屯地",
-      "category": "社会・ニュース",
-      "volume_approx": "2000+"
+      "keyword": "平成ノブシコブシ",
+      "category": "エンタメ",
+      "volume_approx": "100+"
     },
     {
       "rank": 9,
-      "keyword": "住宅ローン",
-      "category": "経済・投資",
-      "volume_approx": "1000+"
+      "keyword": "tver",
+      "category": "エンタメ",
+      "volume_approx": "2000+"
     },
     {
       "rank": 10,
-      "keyword": "唐津競艇",
+      "keyword": "プレミアリーグファイナル",
       "category": "スポーツ",
       "volume_approx": "200+"
     }
