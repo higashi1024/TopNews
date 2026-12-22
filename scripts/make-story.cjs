@@ -72,9 +72,12 @@ function callClaude(messages) {
         "content-length": Buffer.byteLength(body),
       },
     }, (res) => {
-      let data = "";
-      res.on("data", (c) => (data += c));
+      // 受け取りの区切り(チャンク)で、日本語の1文字(3バイト)が途中で切れると文字化けするため、
+      // 先に全部をバイトのまま集めてから、最後に1回だけ文字に変換する
+      const chunks = [];
+      res.on("data", (c) => chunks.push(c));
       res.on("end", () => {
+        const data = Buffer.concat(chunks).toString("utf8");
         if (res.statusCode !== 200) { reject(new Error(`Anthropic API エラー: HTTP ${res.statusCode} ${data.slice(0, 300)}`)); return; }
         try {
           const text = (JSON.parse(data).content || []).filter((b) => b.type === "text").map((b) => b.text).join("");
@@ -98,6 +101,7 @@ function parseAndValidate(text, trends) {
     obj = JSON.parse(m ? m[0] : text);
   } catch (e) { throw new Error("JSONとして読めませんでした。JSONだけを出力してください"); }
 
+  if (text.includes("\uFFFD")) throw new Error("文字化け(�)が含まれています。もう一度、JSONだけを出力してください");
   const title = typeof obj.title === "string" ? obj.title.trim() : "";
   if (!title || title.length > 40) throw new Error("title が空、または40字を超えています");
   if (!Array.isArray(obj.paragraphs) || obj.paragraphs.some((p) => typeof p !== "string" || !p.trim())) throw new Error("paragraphs は、空でない文字列の配列にしてください");
