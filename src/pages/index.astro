@@ -12,6 +12,7 @@ const odais = loadArticles().filter((a) => a.draft !== true);
 const stories = loadStories();
 const latest = loadLatest();
 const gadgetsKeyword = latest.gadgets_keyword || "";
+const gadgetsSource = latest.gadgets_source || "";
 const bigImage = (u) => (u || "").replace("_ex=128x128", "_ex=400x400");
 const gadgets = latest.gadgets.slice(0, 5).map((g) => ({ ...g, big: bigImage(g.image) }));
 const dir = path.resolve("src/content/topics");
@@ -125,7 +126,7 @@ const label = shortDate; // 例: 10月8日(木)
   </div>
   <aside class="side" aria-label="広告(PR)">
     <h2>おすすめ商品(PR)</h2>
-    {gadgetsKeyword && <p class="vol">今日の話題「{gadgetsKeyword}」の関連商品(1日1回更新)</p>}
+    {gadgetsKeyword && <p class="vol">{gadgetsSource === "ranking" ? <>{gadgetsKeyword}の売れ筋(1日1回更新)</> : <>今日の話題「{gadgetsKeyword}」の関連商品(1日1回更新)</>}</p>}
     <ol class="rank">
       {gadgets.map((g) => (
         <li class="prod"><span class="no">{g.rank}</span>{g.name} <span class="vol">{g.price}</span>
