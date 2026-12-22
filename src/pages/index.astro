@@ -137,7 +137,9 @@ const label = shortDate; // 例: 10月8日(木)
           ) : <p class="vol">{formatDate(s.date)}</p>}
           {s.manga.length > 0 && (
             <div class="manga">
-              {s.manga.map((m, k) => <img src={m.src} alt={`${formatDate(s.date)}の漫画(${k + 1}枚目)`} loading="lazy" decoding="async" />)}
+              {s.manga.map((m, k) => m.video
+                ? <video src={m.src} controls playsinline loop muted preload="metadata" aria-label={`${formatDate(s.date)}のパラパラ漫画(${k + 1}本目)`}></video>
+                : <img src={m.src} alt={`${formatDate(s.date)}の漫画(${k + 1}枚目)`} loading="lazy" decoding="async" />)}
             </div>
           )}
           <ShareButtons url={new URL(`/#story-${s.date}`, Astro.site).href} title={`${s.title || formatDate(s.date)} | ほっこり話`} compact />
@@ -201,7 +203,7 @@ const label = shortDate; // 例: 10月8日(木)
     /* 今日のお話 */
     .story-panel h2 { margin-top: 0; }
     .manga { margin: 16px 0; display: grid; gap: 12px; justify-items: center; }
-    .manga img { display: block; width: 100%; max-width: 720px; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+    .manga img, .manga video { display: block; width: 100%; max-width: 720px; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
     .story-panel h3 { margin: 8px 0 4px; font-size: 1.4em; line-height: 1.5; }
     /* おすすめ商品(PR) */
     .inline-prod { display: none; }

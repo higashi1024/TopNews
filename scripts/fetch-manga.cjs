@@ -1,4 +1,4 @@
-// Googleドライブの指定フォルダにある漫画の画像を、public/manga/ に保存する(ニュース取得と同じ時間に実行)。
+// Googleドライブの指定フォルダにある漫画の画像・動画(パラパラ漫画)を、public/manga/ に保存する(ニュース取得と同じ時間に実行)。
 //  - 認証: サービスアカウントの鍵(GitHub の Secrets: GDRIVE_SA_KEY)。フォルダは、そのサービスアカウントに「閲覧者」で共有しておく。
 //  - フォルダ: GitHub の Secrets: GDRIVE_FOLDER_ID(ドライブのフォルダURLの末尾のID)。
 //  - ファイル名に日付(2026-12-22 や 20261222)があれば、その日付。なければ、ドライブでの更新日(日本時間)。
@@ -11,9 +11,9 @@ const fs = require("fs");
 const path = require("path");
 
 const OUT_DIR = path.join(__dirname, "../public/manga");
-const KEEP_DAYS = 10;
-const MAX_BYTES = 8 * 1024 * 1024;
-const EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" };
+const KEEP_DAYS = 7;                // 保存する日数(動画は1日4本×約2MB。サイトの容量を抑えるため7日)
+const MAX_BYTES = 10 * 1024 * 1024; // 1ファイルの上限
+const EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif", "video/mp4": "mp4", "video/webm": "webm" };
 
 const b64url = (b) => Buffer.from(b).toString("base64").replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
 const jstDate = (d) => new Date(d.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
@@ -63,13 +63,13 @@ async function main() {
   const token = await getToken(key);
   const auth = { Authorization: `Bearer ${token}` };
 
-  const q = `'${folderId.replace(/'/g, "")}' in parents and trashed = false and mimeType contains 'image/'`;
+  const q = `'${folderId.replace(/'/g, "")}' in parents and trashed = false and (mimeType contains 'image/' or mimeType contains 'video/')`;
   const listUrl = "https://www.googleapis.com/drive/v3/files?" + new URLSearchParams({
     q, pageSize: "100", orderBy: "modifiedTime desc", fields: "files(id,name,mimeType,modifiedTime,size)",
     supportsAllDrives: "true", includeItemsFromAllDrives: "true",
   }).toString();
   const files = JSON.parse(await request(listUrl, { headers: auth })).files || [];
-  console.log(`漫画: ドライブのフォルダに画像が${files.length}件あります`);
+  console.log(`漫画: ドライブのフォルダに画像・動画が${files.length}件あります`);
 
   const cutoff = jstDate(new Date(Date.now() - (KEEP_DAYS - 1) * 86400000));
   fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -79,7 +79,7 @@ async function main() {
     if (!ext) { console.log(`  対象外の形式: ${f.mimeType}`); continue; }
     const date = dateOf(f);
     if (date < cutoff) continue;
-    if (Number(f.size || 0) > MAX_BYTES) { console.log(`  大きすぎるため保存しません(8MB超): ${f.name}`); continue; }
+    if (Number(f.size || 0) > MAX_BYTES) { console.log(`  大きすぎるため保存しません(10MB超): ${f.name}`); continue; }
     const out = path.join(OUT_DIR, `${date}-${f.id.slice(0, 8)}.${ext}`);
     if (fs.existsSync(out)) continue;
     const data = await request(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(f.id)}?alt=media&supportsAllDrives=true`, { headers: auth, binary: true });

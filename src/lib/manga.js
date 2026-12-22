@@ -8,9 +8,9 @@ export function loadManga() {
   const byDate = {};
   if (!fs.existsSync(dir)) return byDate;
   for (const f of fs.readdirSync(dir).sort()) {
-    const m = /^(\d{4}-\d{2}-\d{2})-.+\.(jpe?g|png|webp|gif)$/i.exec(f);
+    const m = /^(\d{4}-\d{2}-\d{2})-.+\.(jpe?g|png|webp|gif|mp4|webm)$/i.exec(f);
     if (!m) continue;
-    (byDate[m[1]] = byDate[m[1]] || []).push({ src: `/manga/${f}` });
+    (byDate[m[1]] = byDate[m[1]] || []).push({ src: `/manga/${f}`, video: /^(mp4|webm)$/i.test(m[2]) });
   }
   return byDate;
 }
