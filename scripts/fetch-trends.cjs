@@ -29,6 +29,7 @@ const CONFIG = {
 
 // カテゴリ別 Google News RSS
 const CATEGORY_SOURCES = [
+  { name: "主要ニュース",   url: "https://news.google.com/rss?hl=ja&gl=JP&ceid=JP:ja" },  // 「今日の話題」(ニュース全般)用
   { name: "テクノロジー",   url: "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=ja&gl=JP&ceid=JP:ja" },
   { name: "経済・投資",     url: "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=ja&gl=JP&ceid=JP:ja" },
   { name: "エンタメ",       url: "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=ja&gl=JP&ceid=JP:ja" },

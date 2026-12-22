@@ -23,10 +23,10 @@ jobs:
           RAKUTEN_AFF_ID: ${{ secrets.RAKUTEN_AFF_ID }}
           RAKUTEN_ACCESS_KEY: ${{ secrets.RAKUTEN_ACCESS_KEY }}
 
-      - name: 今日の話題（テクノロジーTOP3）を作成
+      - name: 今日の話題（ニュース全般TOP5）を作成
         run: node scripts/make-topics.cjs "$(TZ=Asia/Tokyo date +%Y-%m-%d)"
 
-      - name: セキュリティ事件・事故のニュースを集める
+      - name: セキュリティ関連のニュースを集める
         run: node scripts/fetch-security.cjs
         timeout-minutes: 3
 
