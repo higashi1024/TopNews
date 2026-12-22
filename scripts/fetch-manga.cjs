@@ -1,8 +1,9 @@
 // Googleドライブの指定フォルダにある漫画の画像・動画(パラパラ漫画)を、public/manga/ に保存する(ニュース取得と同じ時間に実行)。
 //  - 認証: サービスアカウントの鍵(GitHub の Secrets: GDRIVE_SA_KEY)。フォルダは、そのサービスアカウントに「閲覧者」で共有しておく。
 //  - フォルダ: GitHub の Secrets: GDRIVE_FOLDER_ID(ドライブのフォルダURLの末尾のID)。
-//  - ファイル名に日付(2026-12-22 や 20261222)があれば、その日付。なければ、ドライブでの更新日(日本時間)。
-//  - 保存名は「<日付>-<ファイルIDの先頭8文字>.<拡張子>」。保存済みのものは、取り直さない。
+//  - フォルダの構成: <GDRIVE_FOLDER_ID のフォルダ(ほっこり関連漫画)>/<YYYY-MM-DD>/<HHMMSS>/<ファイル(.mp4など)>
+//    日付はフォルダ名から、時刻の順番は HHMMSS のフォルダ名から決める(ファイル名は使わない)。
+//  - 保存名は「<日付>-<HHMMSS>-<ファイルIDの先頭8文字>.<拡張子>」。保存済みのものは、取り直さない。
 //  - 新しい KEEP_DAYS 日より古い日付のものは、保存せず、保存済みなら削除する。
 //  - 鍵・トークンは、ログに出さない。失敗しても、エラーで終了しない(ニュース取得を止めないため)。
 const https = require("https");
@@ -50,10 +51,21 @@ async function getToken(key) {
   return JSON.parse(res).access_token;
 }
 
-function dateOf(file) {
-  const m = /(\d{4})[-_.]?(\d{2})[-_.]?(\d{2})/.exec(file.name || "");
-  if (m) { const d = `${m[1]}-${m[2]}-${m[3]}`; if (!isNaN(new Date(d).getTime())) return d; }
-  return jstDate(new Date(file.modifiedTime));
+const FOLDER = "application/vnd.google-apps.folder";
+const esc = (id) => String(id).replace(/[^A-Za-z0-9_-]/g, "");
+
+// 指定した複数のフォルダの、直下にあるもの(フォルダ・ファイル)を一覧にする
+async function listChildren(parentIds, auth) {
+  if (parentIds.length === 0) return [];
+  const q = `(${parentIds.map((id) => `'${esc(id)}' in parents`).join(" or ")}) and trashed = false`;
+  const out = []; let pageToken = "";
+  do {
+    const params = { q, pageSize: "200", fields: "nextPageToken,files(id,name,mimeType,modifiedTime,size,parents)", supportsAllDrives: "true", includeItemsFromAllDrives: "true" };
+    if (pageToken) params.pageToken = pageToken;
+    const r = JSON.parse(await request("https://www.googleapis.com/drive/v3/files?" + new URLSearchParams(params).toString(), { headers: auth }));
+    out.push(...(r.files || [])); pageToken = r.nextPageToken || "";
+  } while (pageToken);
+  return out;
 }
 
 async function main() {
@@ -63,28 +75,36 @@ async function main() {
   const token = await getToken(key);
   const auth = { Authorization: `Bearer ${token}` };
 
-  const q = `'${folderId.replace(/'/g, "")}' in parents and trashed = false and (mimeType contains 'image/' or mimeType contains 'video/')`;
-  const listUrl = "https://www.googleapis.com/drive/v3/files?" + new URLSearchParams({
-    q, pageSize: "100", orderBy: "modifiedTime desc", fields: "files(id,name,mimeType,modifiedTime,size)",
-    supportsAllDrives: "true", includeItemsFromAllDrives: "true",
-  }).toString();
-  const files = JSON.parse(await request(listUrl, { headers: auth })).files || [];
-  console.log(`漫画: ドライブのフォルダに画像・動画が${files.length}件あります`);
-
   const cutoff = jstDate(new Date(Date.now() - (KEEP_DAYS - 1) * 86400000));
   fs.mkdirSync(OUT_DIR, { recursive: true });
+
+  // 1段目: 日付のフォルダ(YYYY-MM-DD)。新しい KEEP_DAYS 日分だけ見る
+  const dateFolders = (await listChildren([folderId], auth))
+    .filter((f) => f.mimeType === FOLDER && /^\d{4}-\d{2}-\d{2}$/.test(f.name) && f.name >= cutoff);
+  console.log(`漫画: 対象の日付フォルダは${dateFolders.length}件です(${cutoff}以降)`);
+  // 2段目: その中の時刻フォルダ(HHMMSS)と、直下のファイル
+  const level2 = await listChildren(dateFolders.map((f) => f.id), auth);
+  const timeFolders = level2.filter((f) => f.mimeType === FOLDER);
+  // 3段目: 時刻フォルダの中のファイル
+  const level3 = await listChildren(timeFolders.map((f) => f.id), auth);
+
+  const dateOfFolder = Object.fromEntries(dateFolders.map((f) => [f.id, f.name]));
+  const timeOfFolder = Object.fromEntries(timeFolders.map((f) => [f.id, { date: dateOfFolder[f.parents && f.parents[0]], time: /^\d{6}$/.test(f.name) ? f.name : "000000" }]));
+  const items = [];
+  for (const f of level2) if (f.mimeType !== FOLDER && dateOfFolder[f.parents && f.parents[0]]) items.push({ f, date: dateOfFolder[f.parents[0]], time: "000000" });
+  for (const f of level3) { const t = timeOfFolder[f.parents && f.parents[0]]; if (t && t.date) items.push({ f, date: t.date, time: t.time }); }
+  console.log(`漫画: ファイルが${items.length}件見つかりました`);
+
   let saved = 0;
-  for (const f of files) {
+  for (const { f, date, time } of items) {
     const ext = EXT[f.mimeType];
     if (!ext) { console.log(`  対象外の形式: ${f.mimeType}`); continue; }
-    const date = dateOf(f);
-    if (date < cutoff) continue;
-    if (Number(f.size || 0) > MAX_BYTES) { console.log(`  大きすぎるため保存しません(10MB超): ${f.name}`); continue; }
-    const out = path.join(OUT_DIR, `${date}-${f.id.slice(0, 8)}.${ext}`);
+    if (Number(f.size || 0) > MAX_BYTES) { console.log(`  大きすぎるため保存しません(10MB超): ${date} ${time}`); continue; }
+    const out = path.join(OUT_DIR, `${date}-${time}-${f.id.slice(0, 8)}.${ext}`);
     if (fs.existsSync(out)) continue;
     const data = await request(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(f.id)}?alt=media&supportsAllDrives=true`, { headers: auth, binary: true });
     fs.writeFileSync(out, data);
-    saved++; console.log(`  保存: ${path.basename(out)}(元のファイル名: ${f.name})`);
+    saved++; console.log(`  保存: ${path.basename(out)}`);
   }
   console.log(`漫画: 新しく${saved}件を保存しました`);
   for (const f of fs.readdirSync(OUT_DIR)) {
