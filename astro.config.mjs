@@ -5,7 +5,7 @@ import sitemap from "@astrojs/sitemap";
 export default defineConfig({
   site: "https://top-news-kappa.vercel.app",
   output: "static",
-  redirects: { "/topics": "/" },
+  redirects: { "/topics": "/", "/articles": "/" },
   // 小さなCSSをHTMLに埋め込み、CSSファイルの追加読み込み(通信1回分)をなくす
   build: { inlineStylesheets: "always" },
   integrations: [

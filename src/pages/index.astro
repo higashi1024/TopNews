@@ -4,11 +4,17 @@ import path from "node:path";
 import Base from "../layouts/Base.astro";
 import ShareButtons from "../components/ShareButtons.astro";
 import { loadLatest } from "../lib/data.js";
-import { loadArticles, formatDate, shortDate } from "../lib/articles.js";
+import { formatDate, shortDate } from "../lib/dates.js";
 import { loadStories } from "../lib/stories.js";
-// 今日のお題 = 公開済み(下書きでない)記事のうち、新しい順に最大10本(loadArticles が、新しい10本までに絞る)
-const odais = loadArticles().filter((a) => a.draft !== true);
-// 今日のお話 = Googleトレンドから毎日1本作る物語。新しい順に最大10本(loadStories が絞る)
+// セキュリティ = 事件・事故のニュース。日ごとに src/content/security/<日付>.json に保存(新しい7日分だけ表示)
+const secDir = path.resolve("src/content/security");
+const secDays = (fs.existsSync(secDir) ? fs.readdirSync(secDir) : [])
+  .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+  .map((f) => JSON.parse(fs.readFileSync(path.join(secDir, f), "utf8")))
+  .filter((d) => d.items && d.items.length > 0)
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 7);
+// ほっこり話 = Googleトレンドから毎日1本作る物語。新しい順に最大10本(loadStories が絞る)
 const stories = loadStories();
 const latest = loadLatest();
 const gadgetsKeyword = latest.gadgets_keyword || "";
@@ -25,21 +31,21 @@ const jst = (iso) => {
 const label = shortDate; // 例: 10月8日(木)
 ---
 <Base title="今日の話題:テクノロジーのTOP5" description="日ごとのテクノロジー関連ニュースのTOP5を、公的機関などの一次情報で背景を確認しながら紹介します。" hideHeader={true}>
-  <h1 class="sr-only">今日の話題・今日のお題・今日のお話</h1>
+  <h1 class="sr-only">今日の話題・セキュリティ・ほっこり話</h1>
   <div class="titlebar">
     <div class="modes" role="tablist" aria-label="表示の切り替え">
       <button type="button" role="tab" class="mode" data-mode="topics" aria-selected="true">今日の話題</button>
-      <button type="button" role="tab" class="mode" data-mode="odai" aria-selected="false">今日のお題</button>
-      <button type="button" role="tab" class="mode" data-mode="story" aria-selected="false">今日のお話</button>
+      <button type="button" role="tab" class="mode" data-mode="security" aria-selected="false">セキュリティ</button>
+      <button type="button" role="tab" class="mode" data-mode="story" aria-selected="false">ほっこり話</button>
     </div>
     <a class="toupdates" id="toupdates" href={`/updates/#${days[0].date}`}>公的機関の最新情報</a>
   </div>
   <div class="tabs" role="tablist" aria-label="日付">
     {days.map((d, i) => <button type="button" role="tab" class="tab" data-tab={d.date} aria-selected={i === 0 ? "true" : "false"}>{label(d.date)}</button>)}
   </div>
-  {odais.length > 0 && (
-    <div class="tabs otabs" id="otabs" role="tablist" aria-label="お題の記事" hidden>
-      {odais.map((a, i) => <button type="button" role="tab" class="otab" data-otab={a.slug} title={a.title} aria-selected={i === 0 ? "true" : "false"}>{a.title}</button>)}
+  {secDays.length > 0 && (
+    <div class="tabs sectabs" id="sectabs" role="tablist" aria-label="セキュリティの日付" hidden>
+      {secDays.map((d, i) => <button type="button" role="tab" class="sectab" data-sectab={d.date} aria-selected={i === 0 ? "true" : "false"}>{label(d.date)}</button>)}
     </div>
   )}
   {stories.length > 0 && (
@@ -89,39 +95,39 @@ const label = shortDate; // 例: 10月8日(木)
       <ShareButtons url={new URL(`/#${d.date}`, Astro.site).href} title={`${label(d.date)}のテクノロジーTOP${d.items.length} | 今日の話題`} label="この日の話題を共有する" compact />
     </section>
   ))}
-  <section id="odai" hidden>
-    {odais.length > 0 ? (
-      <>
-        {odais.map((a, i) => {
-          const Body = a.Content;
-          return (
-            <article class="odai-panel article-card" data-odai={a.slug} hidden={i !== 0}>
-              <h2>{i === 0 ? "今日のお題" : "過去のお題"}</h2>
-              <h3>{a.title}</h3>
-              <p class="vol">{formatDate(a.date)}(<a href={`/articles/${a.slug}/`}>この記事だけのページ</a>)</p>
-              <div class="article" data-odai-body><Body /></div>
-              <ShareButtons url={new URL(`/articles/${a.slug}/`, Astro.site).href} title={a.title} compact />
-            </article>
-          );
-        })}
-        <p><a href="/articles/">お題の記事の一覧(新しい10本)</a></p>
-      </>
-    ) : <p class="vol">今日のお題の記事は、まだありません。</p>}
+  <section id="security" hidden>
+    {secDays.length > 0 ? (
+      secDays.map((d, i) => (
+        <div class="sec-panel" data-sec={d.date} hidden={i !== 0}>
+          <h2>{label(d.date)}のセキュリティ事件・事故のニュース</h2>
+          <ol class="topics">
+            {d.items.map((it) => (
+              <li>
+                <h3><a href={it.url} rel="noopener nofollow" target="_blank">{it.title}</a></h3>
+                <p class="vol">{it.source || "発行元は不明"}・ニュースの公開時刻:{jst(it.published)}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))
+    ) : <p class="vol">セキュリティのニュースは、まだ集まっていません(1時間に1回、自動で集めます)。</p>}
+    <p class="vol">ニュースの見出しと発行元は、Googleニュースの検索結果から自動で集めたものです。内容の確認は、リンク先の記事や、各社・公的機関の発表でお願いします。</p>
+    <p><a href="/updates/">公的機関の最新情報</a></p>
   </section>
   <section id="story" hidden>
     {stories.length > 0 ? (
       stories.map((s, i) => (
         <article class="story-panel article-card" data-story={s.date} hidden={i !== 0}>
-          <h2>{i === 0 ? "今日のお話" : "過去のお話"}</h2>
+          <h2>{i === 0 ? "今日のほっこり話" : "過去のほっこり話"}</h2>
           <h3>{s.title}</h3>
           <p class="vol">{formatDate(s.date)}・Googleトレンド(日本)の話題から作ったフィクションです</p>
           <div class="article">{s.paragraphs.map((p) => <p>{p}</p>)}</div>
           {s.themes && s.themes.length > 0 && <p class="vol">題材にした話題:{s.themes.join("、")}</p>}
           <p class="vol">この物語はフィクションです。実在の人物・団体・出来事とは関係ありません。</p>
-          <ShareButtons url={new URL(`/#story-${s.date}`, Astro.site).href} title={`${s.title} | 今日のお話`} compact />
+          <ShareButtons url={new URL(`/#story-${s.date}`, Astro.site).href} title={`${s.title} | ほっこり話`} compact />
         </article>
       ))
-    ) : <p class="vol">今日のお話は、まだありません。</p>}
+    ) : <p class="vol">ほっこり話は、まだありません。</p>}
   </section>
   </div>
   <aside class="side" aria-label="広告(PR)">
@@ -146,7 +152,7 @@ const label = shortDate; // 例: 10月8日(木)
   </div>
   <style>
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .tabs[hidden], #odai[hidden], #story[hidden], .panel[hidden], .odai-panel[hidden], .story-panel[hidden], .toupdates[hidden] { display: none; }
+    .tabs[hidden], #security[hidden], #story[hidden], .panel[hidden], .sec-panel[hidden], .story-panel[hidden], .toupdates[hidden] { display: none; }
     /* 表示の切り替え(今日の話題 / 今日のお題) */
     .titlebar { display: flex; justify-content: space-between; align-items: center; gap: 12px 20px; flex-wrap: wrap; margin-bottom: 20px; }
     .modes { display: inline-flex; padding: 4px; background: #e9e7df; border-radius: 999px; }
@@ -155,9 +161,8 @@ const label = shortDate; // 例: 10月8日(木)
     .toupdates { font-size: 15px; font-weight: 500; }
     /* 日付のタブ */
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
-    .tab, .otab, .stab { padding: 8px 16px; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
-    .otab { max-width: 18em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .tab[aria-selected="true"], .otab[aria-selected="true"], .stab[aria-selected="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab, .sectab, .stab { padding: 8px 16px; min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .tab[aria-selected="true"], .sectab[aria-selected="true"], .stab[aria-selected="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
     .layout { display: grid; grid-template-columns: minmax(0, 1fr) min(360px, calc((100% - 32px) / 3)); gap: 32px; align-items: start; }
     .main { min-width: 0; overflow-wrap: anywhere; }
     .main h2 { margin-top: 0; }
@@ -176,8 +181,7 @@ const label = shortDate; // 例: 10月8日(木)
     .blk-unk { background: #fff; border: 2px dashed #b9b6aa; }
     .blk-unk h4 { color: var(--ink); }
     /* 今日のお題 */
-    .odai-panel h2 { margin-top: 0; }
-    .odai-panel h3 { margin: 8px 0 4px; font-size: 1.4em; line-height: 1.5; }
+    .sec-panel h2 { margin-top: 0; }
     /* 今日のお話 */
     .story-panel h2 { margin-top: 0; }
     .story-panel h3 { margin: 8px 0 4px; font-size: 1.4em; line-height: 1.5; }
@@ -215,8 +219,7 @@ const label = shortDate; // 例: 10月8日(木)
       .side .links a { font-size: 10px; margin-right: 8px; }
       .mode { padding: 8px 16px; font-size: 0.9rem; }
       .tabs { flex-wrap: nowrap; overflow-x: auto; margin-bottom: 20px; padding-bottom: 4px; }
-      .tab, .otab, .stab { flex: 0 0 auto; font-size: 13px; padding: 8px 12px; }
-      .otab { max-width: 12em; }
+      .tab, .sectab, .stab { flex: 0 0 auto; font-size: 13px; padding: 8px 12px; }
       .topics > li { padding: 16px; }
       .topics > li::before { position: static; display: block; font-size: 32px; margin-bottom: 4px; }
       .blk { padding: 10px 12px; }
@@ -225,52 +228,25 @@ const label = shortDate; // 例: 10月8日(木)
   <script is:inline>
     (function () {
       var tabs = document.querySelectorAll(".tab"), panels = document.querySelectorAll(".panel");
-      var modes = document.querySelectorAll(".mode"), odai = document.getElementById("odai");
-      var tabBar = document.querySelector(".tabs:not(.otabs):not(.stabs)"), lk = document.getElementById("toupdates");
-      var otabBar = document.getElementById("otabs"), otabs = document.querySelectorAll(".otab"), opanels = document.querySelectorAll(".odai-panel");
+      var modes = document.querySelectorAll(".mode"), security = document.getElementById("security");
+      var tabBar = document.querySelector(".tabs:not(.sectabs):not(.stabs)"), lk = document.getElementById("toupdates");
+      var secBar = document.getElementById("sectabs"), sectabs = document.querySelectorAll(".sectab"), secpanels = document.querySelectorAll(".sec-panel");
       var sbar = document.getElementById("stabs"), story = document.getElementById("story");
       var stabs = document.querySelectorAll(".stab"), spanels = document.querySelectorAll(".story-panel");
-      var current = null, ocurrent = null, scurrent = null;
+      var current = null, seccurrent = null, scurrent = null;
       tabs.forEach(function (t) { if (t.getAttribute("aria-selected") === "true") current = t.dataset.tab; });
-      otabs.forEach(function (t) { if (t.getAttribute("aria-selected") === "true") ocurrent = t.dataset.otab; });
+      sectabs.forEach(function (t) { if (t.getAttribute("aria-selected") === "true") seccurrent = t.dataset.sectab; });
       stabs.forEach(function (t) { if (t.getAttribute("aria-selected") === "true") scurrent = t.dataset.stab; });
-      // 狭い画面では、「今日のお題」の記事の章(見出し)ごとに、商品を1つずつ縦に差し込む(商品の数まで)。記事ごとに行う
-      var mq = window.matchMedia("(max-width: 720px)");
-      function placeProducts() {
-        document.querySelectorAll("[data-odai-body]").forEach(function (body) {
-          body.querySelectorAll(".inline-prod-js").forEach(function (e) { e.remove(); });
-          if (!mq.matches) return;
-          var prods = document.querySelectorAll(".side .prod");
-          var heads = body.querySelectorAll("h2");
-          heads.forEach(function (h, i) {
-            if (i >= prods.length) return;
-            var box = document.createElement("div");
-            box.className = "inline-prod inline-prod-js";
-            var label = document.createElement("p");
-            label.className = "vol"; label.textContent = "おすすめ商品(PR)";
-            // 差し込む要素には、このページのCSS(要素ごとの印つき)が効かないので、余白だけここで詰める
-            label.style.margin = "0 0 2px"; label.style.lineHeight = "1.3";
-            box.style.lineHeight = "1.4";
-            box.appendChild(label);
-            box.appendChild(prods[i].cloneNode(true));
-            // 章の終わり = 次の見出しの直前(最後の章は記事の末尾)
-            var next = heads[i + 1];
-            if (next) next.parentNode.insertBefore(box, next); else body.appendChild(box);
-          });
-        });
-      }
-      if (mq.addEventListener) mq.addEventListener("change", placeProducts); else mq.addListener(placeProducts);
-      placeProducts();
       function show(date) {
         current = date;
         tabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.tab === date ? "true" : "false"); });
         panels.forEach(function (p) { p.hidden = p.dataset.panel !== date; });
         if (lk) lk.setAttribute("href", "/updates/#" + date);
       }
-      function showOdai(slug) {
-        ocurrent = slug;
-        otabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.otab === slug ? "true" : "false"); });
-        opanels.forEach(function (p) { p.hidden = p.dataset.odai !== slug; });
+      function showSec(date) {
+        seccurrent = date;
+        sectabs.forEach(function (t) { t.setAttribute("aria-selected", t.dataset.sectab === date ? "true" : "false"); });
+        secpanels.forEach(function (p) { p.hidden = p.dataset.sec !== date; });
       }
       function showStory(date) {
         scurrent = date;
@@ -279,26 +255,26 @@ const label = shortDate; // 例: 10月8日(木)
       }
       function setMode(m) {
         modes.forEach(function (b) { b.setAttribute("aria-selected", b.dataset.mode === m ? "true" : "false"); });
-        var isOdai = m === "odai", isStory = m === "story", isTopics = !isOdai && !isStory;
-        odai.hidden = !isOdai;
+        var isSec = m === "security", isStory = m === "story", isTopics = !isSec && !isStory;
+        if (security) security.hidden = !isSec;
         if (story) story.hidden = !isStory;
         tabBar.hidden = !isTopics;
-        if (otabBar) otabBar.hidden = !isOdai;
+        if (secBar) secBar.hidden = !isSec;
         if (sbar) sbar.hidden = !isStory;
         if (lk) lk.hidden = !isTopics;
         if (isTopics) { show(current); } else { panels.forEach(function (p) { p.hidden = true; }); }
-        if (isOdai && ocurrent) showOdai(ocurrent);
+        if (isSec && seccurrent) showSec(seccurrent);
         if (isStory && scurrent) showStory(scurrent);
       }
       tabs.forEach(function (t) { t.addEventListener("click", function () { show(t.dataset.tab); }); });
-      otabs.forEach(function (t) { t.addEventListener("click", function () { showOdai(t.dataset.otab); }); });
+      sectabs.forEach(function (t) { t.addEventListener("click", function () { showSec(t.dataset.sectab); }); });
       stabs.forEach(function (t) { t.addEventListener("click", function () { showStory(t.dataset.stab); }); });
       modes.forEach(function (b) { b.addEventListener("click", function () { setMode(b.dataset.mode); }); });
       // 日付つきのURL(例: /#2026-10-08)で開いたときは、その日のタブを表示する(該当する日がなければ最新のまま)
       var dm = location.hash.match(/^#(\d{4}-\d{2}-\d{2})$/);
       if (dm && document.querySelector('.panel[data-panel="' + dm[1] + '"]')) show(dm[1]);
-      if (location.hash === "#odai") setMode("odai");
-      // #story(最新のお話)、#story-2026-10-08(その日のお話)で開いたときは、「今日のお話」を表示する
+      if (location.hash === "#security") setMode("security");
+      // #story(最新のほっこり話)、#story-2026-10-08(その日の話)で開いたときは、「ほっこり話」を表示する
       var sm = location.hash.match(/^#story(?:-(\d{4}-\d{2}-\d{2}))?$/);
       if (sm) { setMode("story"); if (sm[1] && document.querySelector('.story-panel[data-story="' + sm[1] + '"]')) showStory(sm[1]); }
     })();
