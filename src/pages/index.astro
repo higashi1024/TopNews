@@ -28,9 +28,11 @@ const jst = (iso) => {
   const t = new Date(iso);
   return isNaN(t.getTime()) ? "不明" : t.toLocaleString("ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) + "(日本時間)";
 };
+// 日ごとのファイルの category が「主要ニュース」の日はニュース全般。ない日(以前に作った日)はテクノロジー
+const catName = (d) => (d.category === "主要ニュース" ? "ニュース全般" : "テクノロジー");
 const label = shortDate; // 例: 10月8日(木)
 ---
-<Base title="今日の話題:テクノロジーのTOP5" description="日ごとのテクノロジー関連ニュースのTOP5を、公的機関などの一次情報で背景を確認しながら紹介します。" hideHeader={true}>
+<Base title="今日の話題:ニュース全般のTOP5" description="日ごとのニュース全般のTOP5を、公的機関などの一次情報で背景を確認しながら紹介します。" hideHeader={true}>
   <h1 class="sr-only">今日の話題・セキュリティ・ほっこり話</h1>
   <div class="titlebar">
     <div class="modes" role="tablist" aria-label="表示の切り替え">
@@ -57,7 +59,7 @@ const label = shortDate; // 例: 10月8日(木)
   <div class="main">
   {days.map((d, i) => (
     <section class="panel" data-panel={d.date} hidden={i !== 0}>
-      <h2>{label(d.date)}のTOP{d.items.length}(テクノロジー)</h2>
+      <h2>{label(d.date)}のTOP{d.items.length}({catName(d)})</h2>
       <ol class="topics">
         {d.items.map((it, k) => (
           <li>
@@ -92,14 +94,14 @@ const label = shortDate; // 例: 10月8日(木)
           </li>
         ))}
       </ol>
-      <ShareButtons url={new URL(`/#${d.date}`, Astro.site).href} title={`${label(d.date)}のテクノロジーTOP${d.items.length} | 今日の話題`} label="この日の話題を共有する" compact />
+      <ShareButtons url={new URL(`/#${d.date}`, Astro.site).href} title={`${label(d.date)}の${catName(d)}TOP${d.items.length} | 今日の話題`} label="この日の話題を共有する" compact />
     </section>
   ))}
   <section id="security" hidden>
     {secDays.length > 0 ? (
       secDays.map((d, i) => (
         <div class="sec-panel" data-sec={d.date} hidden={i !== 0}>
-          <h2>{label(d.date)}のセキュリティ事件・事故のニュース</h2>
+          <h2>{label(d.date)}のセキュリティ関連のニュース</h2>
           <ol class="topics">
             {d.items.map((it) => (
               <li>
@@ -110,7 +112,7 @@ const label = shortDate; // 例: 10月8日(木)
           </ol>
         </div>
       ))
-    ) : <p class="vol">セキュリティのニュースは、まだ集まっていません(1時間に1回、自動で集めます)。</p>}
+    ) : <p class="vol">セキュリティ関連のニュースは、まだ集まっていません(1時間に1回、自動で集めます)。</p>}
     <p class="vol">ニュースの見出しと発行元は、Googleニュースの検索結果から自動で集めたものです。内容の確認は、リンク先の記事や、各社・公的機関の発表でお願いします。</p>
     <p><a href="/updates/">公的機関の最新情報</a></p>
   </section>

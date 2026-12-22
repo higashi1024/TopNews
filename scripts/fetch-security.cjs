@@ -1,4 +1,4 @@
-// セキュリティ事件・事故のニュースを、Googleニュース(検索のRSS)から集めて、
+// セキュリティ関連のニュース(事件・事故、脆弱性、詐欺、個人情報など)を、Googleニュース(検索のRSS)から集めて、
 // 日ごとに src/content/security/<日付>.json に保存する(新しい7日分だけ残す)。
 //  - 1時間に1回の取得のたびに実行する。同じURLは重複させず、1日あたり最大 MAX_PER_DAY 件。
 //  - 取得に失敗しても、既存のファイルは消さない(エラーで終了もしない)。
@@ -9,7 +9,7 @@ const path = require("path");
 const OUT_DIR = path.join(__dirname, "../src/content/security");
 const KEEP_DAYS = 7;
 const MAX_PER_DAY = 5;
-const QUERY = "情報漏えい OR 不正アクセス OR ランサムウェア OR サイバー攻撃 OR 脆弱性 OR フィッシング when:7d";
+const QUERY = "情報漏えい OR 不正アクセス OR ランサムウェア OR サイバー攻撃 OR 脆弱性 OR フィッシング OR 不正送金 OR 個人情報 OR サイバーセキュリティ OR 詐欺 when:7d";
 const URL = "https://news.google.com/rss/search?q=" + encodeURIComponent(QUERY) + "&hl=ja&gl=JP&ceid=JP:ja";
 
 function get(url) {
