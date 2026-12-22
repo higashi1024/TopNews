@@ -395,8 +395,12 @@ async function main() {
       "Origin":        "https://top-news-kappa.vercel.app",
     });
     const rakutenJson = JSON.parse(rakutenRes);
-    // 「ふるさと納税」の返礼品は紹介対象外にする
-    const items = (rakutenJson.Items || []).filter(it => !String((it.itemName || (it.Item && it.Item.itemName) || "")).includes("ふるさと納税"));
+    return mapRakutenItems(rakutenJson.Items || []);
+  }
+
+  // 楽天の商品データ(検索・ランキング共通)を、サイトで使う形に整える。「ふるさと納税」の返礼品は紹介対象外。
+  function mapRakutenItems(rawItems) {
+    const items = rawItems.filter(it => !String((it.itemName || (it.Item && it.Item.itemName) || "")).includes("ふるさと納税"));
     return items.map((it, i) => {
       // formatVersion=2はフラット、1はit.Item形式
       const item = it.itemName ? it : (it.Item || it);
@@ -414,22 +418,70 @@ async function main() {
     });
   }
 
+  // ── 楽天ランキングAPI(売れ筋) ──
+  // 曜日ごとにジャンルを変える(名前→ジャンルIDは、楽天のジャンル検索APIで実行時に調べる)。
+  // null は「総合ランキング」。ジャンル名が見つからない日は、次の方法(キーワード検索)に進む。
+  const RANKING_BY_WEEKDAY = ["TV・オーディオ・カメラ", "家電", null, "パソコン・周辺機器", "家電", null, "スマートフォン・タブレット"]; // 日〜土
+  const RAKUTEN_HEADERS = {
+    "Authorization": `Bearer ${CONFIG.RAKUTEN_ACCESS_KEY}`,
+    "Referer":       "https://top-news-kappa.vercel.app/",
+    "Origin":        "https://top-news-kappa.vercel.app",
+  };
+  // 新しい接続先(openapi.rakuten.co.jp)での正確なパスは公式で未確認のため、候補を順に試す
+  async function rakutenGet(apiName, version, extra) {
+    const params = new URLSearchParams({ applicationId: CONFIG.RAKUTEN_APP_ID, accessKey: CONFIG.RAKUTEN_ACCESS_KEY, format: "json", ...extra });
+    let lastErr;
+    for (const base of ["ichibaranking", "ichibams", "ichibagt"]) {
+      const url = `https://openapi.rakuten.co.jp/${base}/api/${apiName}/${version}?${params.toString()}`;
+      try { const r = JSON.parse(await fetchUrlWithHeaders(url, RAKUTEN_HEADERS)); console.log(`  ${apiName}: ${base} で取得できました`); return r; }
+      catch (e) { lastErr = e; console.log(`  ${apiName}: ${base} は失敗(${e.message})`); }
+    }
+    throw lastErr;
+  }
+  async function findGenreId(name) {
+    const g = await rakutenGet("IchibaGenre/Search", "20120723", { genreId: "0" });
+    const hit = (g.children || []).map(c => c.child || c).find(c => c.genreName === name);
+    return hit ? String(hit.genreId) : null;
+  }
+  async function rankingRakuten() {
+    const name = RANKING_BY_WEEKDAY[new Date(Date.now() + jstOffset).getUTCDay()];
+    const extra = {};
+    if (name) {
+      const id = await findGenreId(name);
+      if (!id) throw new Error(`ジャンル「${name}」が見つかりません`);
+      extra.genreId = id;
+    }
+    if (CONFIG.RAKUTEN_AFF_ID) extra.affiliateId = CONFIG.RAKUTEN_AFF_ID;
+    const r = await rakutenGet("IchibaItem/Ranking", "20220601", extra);
+    return { label: `楽天ランキング(${name || "総合"})`, items: mapRakutenItems(r.Items || []) };
+  }
+
   let gadgets = [];
   let gadgetsKeyword = "";
+  let gadgetsSource = "";
   try {
     const todayFile = path.join(CONFIG.DATA_DIR, `${today}.json`);
     const prev = fs.existsSync(todayFile) ? JSON.parse(fs.readFileSync(todayFile, "utf8")) : null;
-    if (prev && Array.isArray(prev.gadgets) && prev.gadgets.length > 0 && prev.gadgets_keyword) {
+    if (prev && Array.isArray(prev.gadgets) && prev.gadgets.length > 0 && prev.gadgets_keyword && prev.gadgets_source) {
       gadgets = prev.gadgets;
       gadgetsKeyword = prev.gadgets_keyword;
+      gadgetsSource = prev.gadgets_source || "";
       console.log(`🛍 今日の商品は取得済みのため再利用: 「${gadgetsKeyword}」${gadgets.length}件`);
     } else {
       console.log("🛍 おすすめ商品を取得中（1日1回）...");
-      const candidates = [...trendsItems.slice(0, 5).map(t => t.keyword), CONFIG.GADGET_KEYWORD];
+      // まず、楽天ランキング(売れ筋)を試す。取れなければ、従来のキーワード検索に進む
+      try {
+        const rk = await rankingRakuten();
+        if (rk.items.length >= 5) { gadgets = rk.items; gadgetsKeyword = rk.label; gadgetsSource = "ranking"; }
+        else console.log(`  ランキングの商品が少ないため、キーワード検索に進みます(${rk.items.length}件)`);
+      } catch (err) {
+        console.warn(`  ランキング取得失敗 → キーワード検索へ: ${err.message}`);
+      }
+      const candidates = gadgets.length > 0 ? [] : [...trendsItems.slice(0, 5).map(t => t.keyword), CONFIG.GADGET_KEYWORD];
       for (const kw of candidates) {
         try {
           const found = await searchRakuten(kw);
-          if (found.length >= 5) { gadgets = found; gadgetsKeyword = kw; break; }
+          if (found.length >= 5) { gadgets = found; gadgetsKeyword = kw; gadgetsSource = "keyword"; break; }
           console.log(`  「${kw}」は商品が少ないため次の候補へ（${found.length}件）`);
         } catch (err) {
           console.warn(`  「${kw}」の検索失敗: ${err.message}`);
@@ -440,6 +492,7 @@ async function main() {
         // 取得に失敗したときは、前回の商品を残す
         gadgets = prev.gadgets;
         gadgetsKeyword = prev.gadgets_keyword || "";
+        gadgetsSource = prev.gadgets_source || "";
         console.log("⚠️ 商品を取得できなかったため、前回の商品を残します");
       }
     }
@@ -449,7 +502,7 @@ async function main() {
 
   // ── JSON保存 ──
   const updatedAt = new Date(Date.now() + jstOffset).toISOString().replace("Z", "+09:00");
-  const data = { date: today, updated_at: updatedAt, trends: trendsItems, categories, gadgets, gadgets_keyword: gadgetsKeyword };
+  const data = { date: today, updated_at: updatedAt, trends: trendsItems, categories, gadgets, gadgets_keyword: gadgetsKeyword, gadgets_source: gadgetsSource };
   const outPath = path.join(CONFIG.DATA_DIR, `${today}.json`);
   fs.writeFileSync(outPath, JSON.stringify(data, null, 2), "utf8");
   console.log(`💾 保存: ${outPath}`);
