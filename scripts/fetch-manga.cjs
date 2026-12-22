@@ -9,6 +9,7 @@
 const https = require("https");
 const crypto = require("crypto");
 const fs = require("fs");
+const { execFileSync } = require("child_process");
 const path = require("path");
 
 const OUT_DIR = path.join(__dirname, "../public/manga");
@@ -69,9 +70,29 @@ async function listChildren(parentIds, auth) {
   return out;
 }
 
+// 動画の最初の映像を、表紙の画像(poster)として public/manga/posters/ に保存する(ffmpeg を使う。なければ何もしない)
+const POSTER_DIR = path.join(OUT_DIR, "posters");
+function makePoster(videoPath) {
+  const out = path.join(POSTER_DIR, path.basename(videoPath).replace(/\.[^.]+$/, ".jpg"));
+  if (fs.existsSync(out)) return false;
+  try {
+    fs.mkdirSync(POSTER_DIR, { recursive: true });
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", videoPath, "-frames:v", "1", "-vf", "scale=640:-2", "-q:v", "4", out], { timeout: 60000 });
+    return fs.existsSync(out);
+  } catch (e) { console.log(`  表紙の画像を作れませんでした(${path.basename(videoPath)}): ${String(e.message).split("\n")[0]}`); return false; }
+}
+
+// 保存済みの動画すべてについて、表紙の画像がなければ作る
+function makeAllPosters() {
+  if (!fs.existsSync(OUT_DIR)) return;
+  let posters = 0;
+  for (const f of fs.readdirSync(OUT_DIR)) if (/\.(mp4|webm)$/i.test(f) && makePoster(path.join(OUT_DIR, f))) posters++;
+  if (posters) console.log(`漫画: 表紙の画像を${posters}件作りました`);
+}
+
 async function main() {
   const rawKey = process.env.GDRIVE_SA_KEY, folderId = process.env.GDRIVE_FOLDER_ID;
-  if (!rawKey || !folderId) { console.log("漫画: GDRIVE_SA_KEY / GDRIVE_FOLDER_ID が未設定のため、何もしません"); return; }
+  if (!rawKey || !folderId) { console.log("漫画: GDRIVE_SA_KEY / GDRIVE_FOLDER_ID が未設定のため、ドライブの取得は行いません"); makeAllPosters(); return; }
   const key = JSON.parse(rawKey);
   const token = await getToken(key);
   const auth = { Authorization: `Bearer ${token}` };
@@ -108,9 +129,14 @@ async function main() {
     saved++; console.log(`  保存: ${path.basename(out)}`);
   }
   console.log(`漫画: 新しく${saved}件を保存しました`);
+  makeAllPosters();
   for (const f of fs.readdirSync(OUT_DIR)) {
     const m = /^(\d{4}-\d{2}-\d{2})-/.exec(f);
     if (m && m[1] < cutoff) { fs.unlinkSync(path.join(OUT_DIR, f)); console.log(`  古い日付のため削除: ${f}`); }
+  }
+  if (fs.existsSync(POSTER_DIR)) for (const f of fs.readdirSync(POSTER_DIR)) {
+    const base = f.replace(/\.jpg$/, "");
+    if (!fs.existsSync(path.join(OUT_DIR, base + ".mp4")) && !fs.existsSync(path.join(OUT_DIR, base + ".webm"))) fs.unlinkSync(path.join(POSTER_DIR, f));
   }
 }
 main().catch((e) => { console.warn(`⚠️ 漫画の取得でエラー(続行します): ${e.message}`); });
