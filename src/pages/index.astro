@@ -6,7 +6,7 @@ import ShareButtons from "../components/ShareButtons.astro";
 import { loadLatest } from "../lib/data.js";
 import { formatDate, shortDate } from "../lib/dates.js";
 import { loadStories } from "../lib/stories.js";
-// セキュリティ = 事件・事故のニュース。日ごとに src/content/security/<日付>.json に保存(新しい7日分だけ表示)
+// セキュリティ関連 = セキュリティに関するニュース。日ごとに src/content/security/<日付>.json に保存(新しい7日分だけ表示)
 const secDir = path.resolve("src/content/security");
 const secDays = (fs.existsSync(secDir) ? fs.readdirSync(secDir) : [])
   .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
@@ -33,11 +33,11 @@ const catName = (d) => (d.category === "主要ニュース" ? "ニュース全�
 const label = shortDate; // 例: 10月8日(木)
 ---
 <Base title="今日の話題:ニュース全般のTOP5" description="日ごとのニュース全般のTOP5を、公的機関などの一次情報で背景を確認しながら紹介します。" hideHeader={true}>
-  <h1 class="sr-only">今日の話題・セキュリティ・ほっこり話</h1>
+  <h1 class="sr-only">今日の話題・セキュリティ関連・ほっこり話</h1>
   <div class="titlebar">
     <div class="modes" role="tablist" aria-label="表示の切り替え">
       <button type="button" role="tab" class="mode" data-mode="topics" aria-selected="true">今日の話題</button>
-      <button type="button" role="tab" class="mode" data-mode="security" aria-selected="false">セキュリティ</button>
+      <button type="button" role="tab" class="mode" data-mode="security" aria-selected="false">セキュリティ関連</button>
       <button type="button" role="tab" class="mode" data-mode="story" aria-selected="false">ほっこり話</button>
     </div>
     <a class="toupdates" id="toupdates" href={`/updates/#${days[0].date}`}>公的機関の最新情報</a>
@@ -46,7 +46,7 @@ const label = shortDate; // 例: 10月8日(木)
     {days.map((d, i) => <button type="button" role="tab" class="tab" data-tab={d.date} aria-selected={i === 0 ? "true" : "false"}>{label(d.date)}</button>)}
   </div>
   {secDays.length > 0 && (
-    <div class="tabs sectabs" id="sectabs" role="tablist" aria-label="セキュリティの日付" hidden>
+    <div class="tabs sectabs" id="sectabs" role="tablist" aria-label="セキュリティ関連の日付" hidden>
       {secDays.map((d, i) => <button type="button" role="tab" class="sectab" data-sectab={d.date} aria-selected={i === 0 ? "true" : "false"}>{label(d.date)}</button>)}
     </div>
   )}
