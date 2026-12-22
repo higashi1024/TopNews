@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-23",
+  "updated_at": "2026-12-23T05:10:27.460+09:00",
+  "trends": [
+    {
+      "rank": 1,
+      "keyword": "インテル 対 ラツィオ",
+      "category": "スポーツ",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 2,
+      "keyword": "みずほ銀行",
+      "category": "社会・ニュース",
+      "volume_approx": "10000+"
+    },
+    {
+      "rank": 3,
+      "keyword": "s&amp;p500",
+      "category": "経済・投資",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 4,
+      "keyword": "日本中央競馬会",
+      "category": "社会・ニュース",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 5,
+      "keyword": "facebook",
+      "category": "テクノロジー",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 6,
+      "keyword": "ジュウリョクピエロ",
+      "category": "スポーツ",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 7,
+      "keyword": "ちゃん みな 離婚",
+      "category": "エンタメ",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 8,
+      "keyword": "長崎ランタンフェスティバル",
+      "category": "ライフスタイル",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 9,
+      "keyword": "中間淳太",
+      "category": "エンタメ",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 10,
+      "keyword": "クリスヘムズワース",
+      "category": "エンタメ",
+      "volume_approx": "100+"
+    }
+  ]
+}
