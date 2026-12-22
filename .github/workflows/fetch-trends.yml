@@ -30,10 +30,18 @@ jobs:
         run: node scripts/fetch-security.cjs
         timeout-minutes: 3
 
+      - name: Googleドライブの漫画を取得
+        run: node scripts/fetch-manga.cjs
+        timeout-minutes: 5
+        env:
+          GDRIVE_SA_KEY: ${{ secrets.GDRIVE_SA_KEY }}
+          GDRIVE_FOLDER_ID: ${{ secrets.GDRIVE_FOLDER_ID }}
+
       - name: 変更をコミット & プッシュ
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/ src/content/topics/ src/content/security/
+          mkdir -p public/manga
+          git add -A data/ src/content/topics/ src/content/security/ public/manga/
           git diff --cached --quiet || git commit -m "chore: update trends $(date +'%Y-%m-%d %H:%M JST')"
           git push

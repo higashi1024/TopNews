@@ -6,6 +6,7 @@ import ShareButtons from "../components/ShareButtons.astro";
 import { loadLatest } from "../lib/data.js";
 import { formatDate, shortDate } from "../lib/dates.js";
 import { loadStories } from "../lib/stories.js";
+import { loadManga } from "../lib/manga.js";
 // セキュリティ関連 = セキュリティに関するニュース。日ごとに src/content/security/<日付>.json に保存(新しい7日分だけ表示)
 const secDir = path.resolve("src/content/security");
 const secDays = (fs.existsSync(secDir) ? fs.readdirSync(secDir) : [])
@@ -15,7 +16,11 @@ const secDays = (fs.existsSync(secDir) ? fs.readdirSync(secDir) : [])
   .sort((a, b) => b.date.localeCompare(a.date))
   .slice(0, 7);
 // ほっこり話 = Googleトレンドから毎日1本作る物語。新しい順に最大10本(loadStories が絞る)
-const stories = loadStories();
+const storyList = loadStories();
+// 漫画(Googleドライブから保存した画像)は、同じ日付の話の下に出す。話がない日も、漫画があれば1日分として出す(新しい10日分まで)
+const mangaByDate = loadManga();
+const storyDates = [...new Set([...storyList.map((s) => s.date), ...Object.keys(mangaByDate)])].sort((a, b) => b.localeCompare(a)).slice(0, 10);
+const stories = storyDates.map((date) => ({ date, ...(storyList.find((s) => s.date === date) || {}), manga: mangaByDate[date] || [] }));
 const latest = loadLatest();
 const gadgetsKeyword = latest.gadgets_keyword || "";
 const gadgetsSource = latest.gadgets_source || "";
@@ -121,12 +126,23 @@ const label = shortDate; // 例: 10月8日(木)
       stories.map((s, i) => (
         <article class="story-panel article-card" data-story={s.date} hidden={i !== 0}>
           <h2>{i === 0 ? "今日のほっこり話" : "過去のほっこり話"}</h2>
-          <h3>{s.title}</h3>
-          <p class="vol">{formatDate(s.date)}・Googleトレンド(日本)の話題から作ったフィクションです</p>
-          <div class="article">{s.paragraphs.map((p) => <p>{p}</p>)}</div>
-          {s.themes && s.themes.length > 0 && <p class="vol">題材にした話題:{s.themes.join("、")}</p>}
-          <p class="vol">この物語はフィクションです。実在の人物・団体・出来事とは関係ありません。</p>
-          <ShareButtons url={new URL(`/#story-${s.date}`, Astro.site).href} title={`${s.title} | ほっこり話`} compact />
+          {s.title ? (
+            <>
+              <h3>{s.title}</h3>
+              <p class="vol">{formatDate(s.date)}・Googleトレンド(日本)の話題から作ったフィクションです</p>
+              <div class="article">{s.paragraphs.map((p) => <p>{p}</p>)}</div>
+              {s.themes && s.themes.length > 0 && <p class="vol">題材にした話題:{s.themes.join("、")}</p>}
+              <p class="vol">この物語はフィクションです。実在の人物・団体・出来事とは関係ありません。</p>
+            </>
+          ) : <p class="vol">{formatDate(s.date)}</p>}
+          {s.manga.length > 0 && (
+            <div class="manga">
+              {s.manga.map((m, k) => m.video
+                ? <video src={m.src} controls playsinline loop muted preload="metadata" aria-label={`${formatDate(s.date)}のパラパラ漫画(${k + 1}本目)`}></video>
+                : <img src={m.src} alt={`${formatDate(s.date)}の漫画(${k + 1}枚目)`} loading="lazy" decoding="async" />)}
+            </div>
+          )}
+          <ShareButtons url={new URL(`/#story-${s.date}`, Astro.site).href} title={`${s.title || formatDate(s.date)} | ほっこり話`} compact />
         </article>
       ))
     ) : <p class="vol">ほっこり話は、まだありません。</p>}
@@ -186,6 +202,8 @@ const label = shortDate; // 例: 10月8日(木)
     .sec-panel h2 { margin-top: 0; }
     /* 今日のお話 */
     .story-panel h2 { margin-top: 0; }
+    .manga { margin: 16px 0; display: grid; gap: 12px; justify-items: center; }
+    .manga img, .manga video { display: block; width: 100%; max-width: 720px; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
     .story-panel h3 { margin: 8px 0 4px; font-size: 1.4em; line-height: 1.5; }
     /* おすすめ商品(PR) */
     .inline-prod { display: none; }
