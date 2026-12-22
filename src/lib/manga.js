@@ -10,7 +10,10 @@ export function loadManga() {
   for (const f of fs.readdirSync(dir).sort()) {
     const m = /^(\d{4}-\d{2}-\d{2})-.+\.(jpe?g|png|webp|gif|mp4|webm)$/i.exec(f);
     if (!m) continue;
-    (byDate[m[1]] = byDate[m[1]] || []).push({ src: `/manga/${f}`, video: /^(mp4|webm)$/i.test(m[2]) });
+    const video = /^(mp4|webm)$/i.test(m[2]);
+    const posterName = f.replace(/\.[^.]+$/, ".jpg");
+    const poster = video && fs.existsSync(path.join(dir, "posters", posterName)) ? `/manga/posters/${posterName}` : "";
+    (byDate[m[1]] = byDate[m[1]] || []).push({ src: `/manga/${f}`, video, poster });
   }
   return byDate;
 }
