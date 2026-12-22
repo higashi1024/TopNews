@@ -1,4 +1,4 @@
-// Googleドライブの指定フォルダにある漫画の画像・動画(パラパラ漫画)を、public/manga/ に保存する(ニュース取得と同じ時間に実行)。
+// Googleドライブの指定フォルダにある漫画の動画(パラパラ漫画)を、public/manga/ に保存する(ニュース取得と同じ時間に実行)。
 //  - 認証: サービスアカウントの鍵(GitHub の Secrets: GDRIVE_SA_KEY)。フォルダは、そのサービスアカウントに「閲覧者」で共有しておく。
 //  - フォルダ: GitHub の Secrets: GDRIVE_FOLDER_ID(ドライブのフォルダURLの末尾のID)。
 //  - フォルダの構成: <GDRIVE_FOLDER_ID のフォルダ(ほっこり関連漫画)>/<YYYY-MM-DD>/<HHMMSS>/<ファイル(.mp4など)>
@@ -14,7 +14,8 @@ const path = require("path");
 const OUT_DIR = path.join(__dirname, "../public/manga");
 const KEEP_DAYS = 7;                // 保存する日数(動画は1日4本×約2MB。サイトの容量を抑えるため7日)
 const MAX_BYTES = 10 * 1024 * 1024; // 1ファイルの上限
-const EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif", "video/mp4": "mp4", "video/webm": "webm" };
+// 動画だけを保存する(時刻フォルダには、動画のほかに、元になった画像も入っているため。画像は保存しない)
+const EXT = { "video/mp4": "mp4", "video/webm": "webm" };
 
 const b64url = (b) => Buffer.from(b).toString("base64").replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
 const jstDate = (d) => new Date(d.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
@@ -98,7 +99,7 @@ async function main() {
   let saved = 0;
   for (const { f, date, time } of items) {
     const ext = EXT[f.mimeType];
-    if (!ext) { console.log(`  対象外の形式: ${f.mimeType}`); continue; }
+    if (!ext) continue; // 動画以外(画像など)は保存しない
     if (Number(f.size || 0) > MAX_BYTES) { console.log(`  大きすぎるため保存しません(10MB超): ${date} ${time}`); continue; }
     const out = path.join(OUT_DIR, `${date}-${time}-${f.id.slice(0, 8)}.${ext}`);
     if (fs.existsSync(out)) continue;
