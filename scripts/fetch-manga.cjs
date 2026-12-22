@@ -1,5 +1,8 @@
 // Googleドライブの指定フォルダにある漫画の動画(パラパラ漫画)を、public/manga/ に保存する(ニュース取得と同じ時間に実行)。
-//  - 認証: サービスアカウントの鍵(GitHub の Secrets: GDRIVE_SA_KEY)。フォルダは、そのサービスアカウントに「閲覧者」で共有しておく。
+//  - 認証(どちらか。OAuth があれば優先):
+//      ・OAuth(ご自身のGoogleアカウントの読み取り許可): GDRIVE_OAUTH_CLIENT_ID / GDRIVE_OAUTH_CLIENT_SECRET / GDRIVE_OAUTH_REFRESH_TOKEN
+//        (リフレッシュトークンは scripts/get-drive-token.cjs で、自分のパソコンで1回だけ取る)
+//      ・サービスアカウントの鍵: GDRIVE_SA_KEY(フォルダをそのアカウントに共有しておく)
 //  - フォルダ: GitHub の Secrets: GDRIVE_FOLDER_ID(ドライブのフォルダURLの末尾のID)。
 //  - フォルダの構成: <GDRIVE_FOLDER_ID のフォルダ(ほっこり関連漫画)>/<YYYY-MM-DD>/<HHMMSS>/<ファイル(.mp4など)>
 //    日付はフォルダ名から、時刻の順番は HHMMSS のフォルダ名から決める(ファイル名は使わない)。
@@ -53,6 +56,15 @@ async function getToken(key) {
   return JSON.parse(res).access_token;
 }
 
+// OAuth(ご自身のアカウントの許可)で、アクセストークンをもらう
+async function getTokenOAuth(clientId, clientSecret, refreshToken) {
+  const body = new URLSearchParams({ grant_type: "refresh_token", client_id: clientId, client_secret: clientSecret, refresh_token: refreshToken }).toString();
+  const res = await request("https://oauth2.googleapis.com/token", {
+    method: "POST", body, headers: { "content-type": "application/x-www-form-urlencoded", "content-length": Buffer.byteLength(body) },
+  });
+  return JSON.parse(res).access_token;
+}
+
 const FOLDER = "application/vnd.google-apps.folder";
 const esc = (id) => String(id).replace(/[^A-Za-z0-9_-]/g, "");
 
@@ -92,9 +104,12 @@ function makeAllPosters() {
 
 async function main() {
   const rawKey = process.env.GDRIVE_SA_KEY, folderId = process.env.GDRIVE_FOLDER_ID;
-  if (!rawKey || !folderId) { console.log("漫画: GDRIVE_SA_KEY / GDRIVE_FOLDER_ID が未設定のため、ドライブの取得は行いません"); makeAllPosters(); return; }
-  const key = JSON.parse(rawKey);
-  const token = await getToken(key);
+  const oc = process.env.GDRIVE_OAUTH_CLIENT_ID, os = process.env.GDRIVE_OAUTH_CLIENT_SECRET, orf = process.env.GDRIVE_OAUTH_REFRESH_TOKEN;
+  const useOAuth = !!(oc && os && orf);
+  if (!folderId || (!useOAuth && !rawKey)) { console.log("漫画: 認証の情報(GDRIVE_OAUTH_* または GDRIVE_SA_KEY)か GDRIVE_FOLDER_ID が未設定のため、ドライブの取得は行いません"); makeAllPosters(); return; }
+  console.log(`漫画: 認証方式は ${useOAuth ? "OAuth(ご自身のアカウント)" : "サービスアカウント"} です`);
+  const token = useOAuth ? await getTokenOAuth(oc, os, orf) : await getToken(JSON.parse(rawKey));
+  if (!token) throw new Error("アクセストークンを取得できませんでした");
   const auth = { Authorization: `Bearer ${token}` };
 
   const cutoff = jstDate(new Date(Date.now() - (KEEP_DAYS - 1) * 86400000));
