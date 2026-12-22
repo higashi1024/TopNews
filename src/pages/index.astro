@@ -126,6 +126,13 @@ const label = shortDate; // 例: 10月8日(木)
       stories.map((s, i) => (
         <article class="story-panel article-card" data-story={s.date} hidden={i !== 0}>
           <h2>{i === 0 ? "今日のほっこり話" : "過去のほっこり話"}</h2>
+          {s.manga.length > 0 && (
+            <div class="manga">
+              {s.manga.map((m, k) => m.video
+                ? <video src={m.src} controls playsinline loop muted preload="metadata" aria-label={`${formatDate(s.date)}のパラパラ漫画(${k + 1}本目)`}></video>
+                : <img src={m.src} alt={`${formatDate(s.date)}の漫画(${k + 1}枚目)`} loading="lazy" decoding="async" />)}
+            </div>
+          )}
           {s.title ? (
             <>
               <h3>{s.title}</h3>
@@ -135,13 +142,6 @@ const label = shortDate; // 例: 10月8日(木)
               <p class="vol">この物語はフィクションです。実在の人物・団体・出来事とは関係ありません。</p>
             </>
           ) : <p class="vol">{formatDate(s.date)}</p>}
-          {s.manga.length > 0 && (
-            <div class="manga">
-              {s.manga.map((m, k) => m.video
-                ? <video src={m.src} controls playsinline loop muted preload="metadata" aria-label={`${formatDate(s.date)}のパラパラ漫画(${k + 1}本目)`}></video>
-                : <img src={m.src} alt={`${formatDate(s.date)}の漫画(${k + 1}枚目)`} loading="lazy" decoding="async" />)}
-            </div>
-          )}
           <ShareButtons url={new URL(`/#story-${s.date}`, Astro.site).href} title={`${s.title || formatDate(s.date)} | ほっこり話`} compact />
         </article>
       ))
