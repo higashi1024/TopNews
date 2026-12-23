@@ -1,66 +1,66 @@
 {
   "date": "2026-12-23",
-  "updated_at": "2026-12-23T11:33:06.972+09:00",
+  "updated_at": "2026-12-23T14:23:35.121+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "製鉄所",
-      "category": "経済・投資",
-      "volume_approx": "500+"
+      "keyword": "奥田芙美代",
+      "category": "社会・ニュース",
+      "volume_approx": "200+"
     },
     {
       "rank": 2,
-      "keyword": "ゼネコン",
-      "category": "経済・投資",
+      "keyword": "秋篠宮",
+      "category": "社会・ニュース",
       "volume_approx": "200+"
     },
     {
       "rank": 3,
-      "keyword": "福岡銀行",
-      "category": "経済・投資",
-      "volume_approx": "200+"
+      "keyword": "車載 器",
+      "category": "テクノロジー",
+      "volume_approx": "1000+"
     },
     {
       "rank": 4,
-      "keyword": "バーチャルyoutuber",
+      "keyword": "fantagio",
       "category": "エンタメ",
-      "volume_approx": "200+"
-    },
-    {
-      "rank": 5,
-      "keyword": "クリントイーストウッド",
-      "category": "エンタメ",
-      "volume_approx": "10000+"
-    },
-    {
-      "rank": 6,
-      "keyword": "車載器",
-      "category": "テクノロジー",
-      "volume_approx": "500+"
-    },
-    {
-      "rank": 7,
-      "keyword": "ミゲル・ロハス",
-      "category": "スポーツ",
-      "volume_approx": "200+"
-    },
-    {
-      "rank": 8,
-      "keyword": "バングラデシュ",
-      "category": "社会・ニュース",
       "volume_approx": "100+"
     },
     {
+      "rank": 5,
+      "keyword": "christmas 2026",
+      "category": "ライフスタイル",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 6,
+      "keyword": "ゲーマー",
+      "category": "エンタメ",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 7,
+      "keyword": "ジャンボ宝くじ",
+      "category": "経済・投資",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 8,
+      "keyword": "インフレーション",
+      "category": "経済・投資",
+      "volume_approx": "1000+"
+    },
+    {
       "rank": 9,
-      "keyword": "柳葉敏郎",
+      "keyword": "summer sonic",
       "category": "エンタメ",
       "volume_approx": "200+"
     },
     {
       "rank": 10,
-      "keyword": "コロナ",
-      "category": "社会・ニュース",
-      "volume_approx": "100+"
+      "keyword": "国王",
+      "category": "スポーツ",
+      "volume_approx": "200+"
     }
   ]
 }
