@@ -30,6 +30,10 @@ jobs:
         run: node scripts/fetch-security.cjs
         timeout-minutes: 3
 
+      - name: 動画の表紙用に ffmpeg を用意（なければ入れる）
+        run: command -v ffmpeg >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+        continue-on-error: true
+
       - name: Googleドライブの漫画を取得
         run: node scripts/fetch-manga.cjs
         timeout-minutes: 5
