@@ -1,66 +1,66 @@
 {
   "date": "2026-12-24",
-  "updated_at": "2026-12-24T10:07:27.464+09:00",
+  "updated_at": "2026-12-24T17:15:24.836+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "菅野",
-      "category": "スポーツ",
-      "volume_approx": "500+"
+      "keyword": "小手指駅",
+      "category": "社会・ニュース",
+      "volume_approx": "200+"
     },
     {
       "rank": 2,
-      "keyword": "ミヤマクワガタ",
-      "category": "ライフスタイル",
-      "volume_approx": "100+"
-    },
-    {
-      "rank": 3,
-      "keyword": "シクサーズ 対 ロケッツ",
-      "category": "スポーツ",
-      "volume_approx": "100+"
-    },
-    {
-      "rank": 4,
-      "keyword": "ios",
+      "keyword": "メルカリモバイル",
       "category": "テクノロジー",
       "volume_approx": "200+"
     },
     {
-      "rank": 5,
-      "keyword": "norad",
-      "category": "エンタメ",
-      "volume_approx": "100+"
-    },
-    {
-      "rank": 6,
-      "keyword": "ひき逃げ",
-      "category": "社会・ニュース",
-      "volume_approx": "100+"
-    },
-    {
-      "rank": 7,
-      "keyword": "今年イチバン聴いた歌 タイム テーブル",
-      "category": "エンタメ",
-      "volume_approx": "2000+"
-    },
-    {
-      "rank": 8,
-      "keyword": "皇室典範",
-      "category": "社会・ニュース",
-      "volume_approx": "1000+"
-    },
-    {
-      "rank": 9,
-      "keyword": "三国競艇",
-      "category": "スポーツ",
+      "rank": 3,
+      "keyword": "月 今日",
+      "category": "ライフスタイル",
       "volume_approx": "200+"
     },
     {
-      "rank": 10,
-      "keyword": "フィンランド 空軍",
+      "rank": 4,
+      "keyword": "7203",
+      "category": "経済・投資",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 5,
+      "keyword": "石井ゆかり 2027",
+      "category": "エンタメ",
+      "volume_approx": "500+"
+    },
+    {
+      "rank": 6,
+      "keyword": "大腸",
       "category": "社会・ニュース",
       "volume_approx": "1000+"
+    },
+    {
+      "rank": 7,
+      "keyword": "レジオネラ",
+      "category": "社会・ニュース",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 8,
+      "keyword": "前田穂南",
+      "category": "スポーツ",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 9,
+      "keyword": "西村優菜",
+      "category": "スポーツ",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 10,
+      "keyword": "き ゅ ん パス 2027",
+      "category": "ライフスタイル",
+      "volume_approx": "2000+"
     }
   ]
 }
