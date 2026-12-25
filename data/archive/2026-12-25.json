@@ -1,65 +1,65 @@
 {
   "date": "2026-12-25",
-  "updated_at": "2026-12-25T11:07:32.711+09:00",
+  "updated_at": "2026-12-25T18:51:03.626+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "西野亮廣",
+      "keyword": "コジコジ",
       "category": "エンタメ",
-      "volume_approx": "500+"
+      "volume_approx": "200+"
     },
     {
       "rank": 2,
-      "keyword": "今井裕紀",
-      "category": "社会・ニュース",
+      "keyword": "モンスト 超究極",
+      "category": "エンタメ",
       "volume_approx": "200+"
     },
     {
       "rank": 3,
-      "keyword": "交響曲第9番",
+      "keyword": "ティロフェヒナー",
       "category": "エンタメ",
       "volume_approx": "500+"
     },
     {
       "rank": 4,
-      "keyword": "高田純次",
-      "category": "エンタメ",
-      "volume_approx": "200+"
+      "keyword": "マック 鬼滅の刃",
+      "category": "グルメ",
+      "volume_approx": "500+"
     },
     {
       "rank": 5,
-      "keyword": "ナイジェル・マンセル",
-      "category": "スポーツ",
+      "keyword": "ファミチキ",
+      "category": "グルメ",
       "volume_approx": "200+"
     },
     {
       "rank": 6,
-      "keyword": "ラヴィット シーズンレギュラー",
-      "category": "エンタメ",
-      "volume_approx": "1000+"
+      "keyword": "ntt",
+      "category": "経済・投資",
+      "volume_approx": "5000+"
     },
     {
       "rank": 7,
-      "keyword": "神奈川県地震",
-      "category": "社会・ニュース",
-      "volume_approx": "100000+"
-    },
-    {
-      "rank": 8,
-      "keyword": "北龍磨",
-      "category": "スポーツ",
+      "keyword": "snowman ライブ",
+      "category": "エンタメ",
       "volume_approx": "200+"
     },
     {
+      "rank": 8,
+      "keyword": "jo1",
+      "category": "エンタメ",
+      "volume_approx": "2000+"
+    },
+    {
       "rank": 9,
-      "keyword": "鈴木ザイオン",
-      "category": "スポーツ",
+      "keyword": "コナステ",
+      "category": "テクノロジー",
       "volume_approx": "200+"
     },
     {
       "rank": 10,
-      "keyword": "西巻賢二",
-      "category": "スポーツ",
+      "keyword": "ps5 pro",
+      "category": "テクノロジー",
       "volume_approx": "200+"
     }
   ]
