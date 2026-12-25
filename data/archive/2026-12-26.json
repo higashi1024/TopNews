@@ -1,66 +1,66 @@
 {
   "date": "2026-12-26",
-  "updated_at": "2026-12-26T02:01:07.971+09:00",
+  "updated_at": "2026-12-26T07:26:22.118+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "miss",
-      "category": "エンタメ",
-      "volume_approx": "100+"
+      "keyword": "날씨",
+      "category": "社会・ニュース",
+      "volume_approx": "500+"
     },
     {
       "rank": 2,
-      "keyword": "ニックス 対 スパーズ",
-      "category": "スポーツ",
+      "keyword": "ジョイフル本田",
+      "category": "経済・投資",
       "volume_approx": "200+"
     },
     {
       "rank": 3,
-      "keyword": "立川志らく",
-      "category": "エンタメ",
+      "keyword": "キューバ",
+      "category": "社会・ニュース",
       "volume_approx": "100+"
     },
     {
       "rank": 4,
-      "keyword": "シャドバ 最強",
-      "category": "テクノロジー",
-      "volume_approx": "100+"
+      "keyword": "日本国債",
+      "category": "経済・投資",
+      "volume_approx": "1000+"
     },
     {
       "rank": 5,
-      "keyword": "スーパーエイト 丸山隆平 mステ",
-      "category": "エンタメ",
-      "volume_approx": "20000+"
+      "keyword": "金融",
+      "category": "経済・投資",
+      "volume_approx": "500+"
     },
     {
       "rank": 6,
-      "keyword": "ゲオ 初 売り 2027",
-      "category": "ライフスタイル",
-      "volume_approx": "200+"
-    },
-    {
-      "rank": 7,
-      "keyword": "最後のクリスマスが五つ子の場合",
-      "category": "エンタメ",
-      "volume_approx": "500+"
-    },
-    {
-      "rank": 8,
-      "keyword": "仲川瑠夏",
-      "category": "エンタメ",
-      "volume_approx": "500+"
-    },
-    {
-      "rank": 9,
-      "keyword": "刀ピー",
-      "category": "エンタメ",
+      "keyword": "nfl",
+      "category": "スポーツ",
       "volume_approx": "100+"
     },
     {
-      "rank": 10,
-      "keyword": "apple",
-      "category": "テクノロジー",
+      "rank": 7,
+      "keyword": "天気 大雪",
+      "category": "社会・ニュース",
+      "volume_approx": "10000+"
+    },
+    {
+      "rank": 8,
+      "keyword": "日本",
+      "category": "社会・ニュース",
       "volume_approx": "1000+"
+    },
+    {
+      "rank": 9,
+      "keyword": "ワールド・ハイビジョン・チャンネル",
+      "category": "エンタメ",
+      "volume_approx": "500+"
+    },
+    {
+      "rank": 10,
+      "keyword": "jr",
+      "category": "社会・ニュース",
+      "volume_approx": "500+"
     }
   ]
 }
