@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-26",
+  "updated_at": "2026-12-26T02:01:07.971+09:00",
+  "trends": [
+    {
+      "rank": 1,
+      "keyword": "miss",
+      "category": "エンタメ",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 2,
+      "keyword": "ニックス 対 スパーズ",
+      "category": "スポーツ",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 3,
+      "keyword": "立川志らく",
+      "category": "エンタメ",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 4,
+      "keyword": "シャドバ 最強",
+      "category": "テクノロジー",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 5,
+      "keyword": "スーパーエイト 丸山隆平 mステ",
+      "category": "エンタメ",
+      "volume_approx": "20000+"
+    },
+    {
+      "rank": 6,
+      "keyword": "ゲオ 初 売り 2027",
+      "category": "ライフスタイル",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 7,
+      "keyword": "最後のクリスマスが五つ子の場合",
+      "category": "エンタメ",
+      "volume_approx": "500+"
+    },
+    {
+      "rank": 8,
+      "keyword": "仲川瑠夏",
+      "category": "エンタメ",
+      "volume_approx": "500+"
+    },
+    {
+      "rank": 9,
+      "keyword": "刀ピー",
+      "category": "エンタメ",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 10,
+      "keyword": "apple",
+      "category": "テクノロジー",
+      "volume_approx": "1000+"
+    }
+  ]
+}
