@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-27",
+  "updated_at": "2026-12-27T00:59:31.944+09:00",
+  "trends": [
+    {
+      "rank": 1,
+      "keyword": "ジェラードン",
+      "category": "エンタメ",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 2,
+      "keyword": "イプスウィッチ",
+      "category": "スポーツ",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 3,
+      "keyword": "知野直人",
+      "category": "エンタメ",
+      "volume_approx": "10000+"
+    },
+    {
+      "rank": 4,
+      "keyword": "ダウ90000",
+      "category": "経済・投資",
+      "volume_approx": "500+"
+    },
+    {
+      "rank": 5,
+      "keyword": "船越英一郎",
+      "category": "エンタメ",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 6,
+      "keyword": "報知映画賞",
+      "category": "エンタメ",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 7,
+      "keyword": "マスカレードボール",
+      "category": "スポーツ",
+      "volume_approx": "500+"
+    },
+    {
+      "rank": 8,
+      "keyword": "ワイド",
+      "category": "グルメ",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 9,
+      "keyword": "活動休止",
+      "category": "エンタメ",
+      "volume_approx": "500+"
+    },
+    {
+      "rank": 10,
+      "keyword": "spurs vs bournemouth",
+      "category": "スポーツ",
+      "volume_approx": "200+"
+    }
+  ]
+}
