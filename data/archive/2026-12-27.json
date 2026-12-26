@@ -1,66 +1,66 @@
 {
   "date": "2026-12-27",
-  "updated_at": "2026-12-27T00:59:31.944+09:00",
+  "updated_at": "2026-12-27T05:00:40.854+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "ジェラードン",
-      "category": "エンタメ",
-      "volume_approx": "200+"
+      "keyword": "ニューカッスル 対 マンc",
+      "category": "スポーツ",
+      "volume_approx": "500+"
     },
     {
       "rank": 2,
-      "keyword": "イプスウィッチ",
-      "category": "スポーツ",
-      "volume_approx": "100+"
+      "keyword": "じゃああんたが作ってみろよ",
+      "category": "エンタメ",
+      "volume_approx": "200+"
     },
     {
       "rank": 3,
-      "keyword": "知野直人",
-      "category": "エンタメ",
-      "volume_approx": "10000+"
+      "keyword": "hull vs liverpool",
+      "category": "スポーツ",
+      "volume_approx": "500+"
     },
     {
       "rank": 4,
-      "keyword": "ダウ90000",
-      "category": "経済・投資",
-      "volume_approx": "500+"
-    },
-    {
-      "rank": 5,
-      "keyword": "船越英一郎",
-      "category": "エンタメ",
-      "volume_approx": "200+"
-    },
-    {
-      "rank": 6,
-      "keyword": "報知映画賞",
-      "category": "エンタメ",
-      "volume_approx": "200+"
-    },
-    {
-      "rank": 7,
-      "keyword": "マスカレードボール",
+      "keyword": "トッテナム",
       "category": "スポーツ",
-      "volume_approx": "500+"
-    },
-    {
-      "rank": 8,
-      "keyword": "ワイド",
-      "category": "グルメ",
       "volume_approx": "100+"
     },
     {
+      "rank": 5,
+      "keyword": "ハル 対 リヴァプール",
+      "category": "スポーツ",
+      "volume_approx": "2000+"
+    },
+    {
+      "rank": 6,
+      "keyword": "トライアウト",
+      "category": "スポーツ",
+      "volume_approx": "1000+"
+    },
+    {
+      "rank": 7,
+      "keyword": "チャンピオンシップ",
+      "category": "スポーツ",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 8,
+      "keyword": "アーセナルfc",
+      "category": "スポーツ",
+      "volume_approx": "200+"
+    },
+    {
       "rank": 9,
-      "keyword": "活動休止",
+      "keyword": "角田夏実",
       "category": "エンタメ",
-      "volume_approx": "500+"
+      "volume_approx": "100+"
     },
     {
       "rank": 10,
-      "keyword": "spurs vs bournemouth",
-      "category": "スポーツ",
-      "volume_approx": "200+"
+      "keyword": "ジェラードン",
+      "category": "エンタメ",
+      "volume_approx": "500+"
     }
   ]
 }
