@@ -1,66 +1,66 @@
 {
   "date": "2026-12-27",
-  "updated_at": "2026-12-27T21:49:49.156+09:00",
+  "updated_at": "2026-12-27T23:11:02.176+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "有働由美子",
-      "category": "エンタメ",
-      "volume_approx": "1000+"
+      "keyword": "千葉百音",
+      "category": "スポーツ",
+      "volume_approx": "5000+"
     },
     {
       "rank": 2,
-      "keyword": "堀大輔",
-      "category": "エンタメ",
-      "volume_approx": "500+"
+      "keyword": "トヨタ・カムリ",
+      "category": "経済・投資",
+      "volume_approx": "200+"
     },
     {
       "rank": 3,
-      "keyword": "大谷亮平",
+      "keyword": "カイジ 映画",
       "category": "エンタメ",
       "volume_approx": "200+"
     },
     {
       "rank": 4,
-      "keyword": "三井住友フィナンシャルグループ",
-      "category": "経済・投資",
-      "volume_approx": "200+"
+      "keyword": "草間彌生",
+      "category": "社会・ニュース",
+      "volume_approx": "2000+"
     },
     {
       "rank": 5,
-      "keyword": "堀田真由",
-      "category": "エンタメ",
-      "volume_approx": "200+"
-    },
-    {
-      "rank": 6,
-      "keyword": "サンドウィッチマン",
+      "keyword": "sixtones mステ",
       "category": "エンタメ",
       "volume_approx": "500+"
     },
     {
+      "rank": 6,
+      "keyword": "coventry vs chelsea",
+      "category": "スポーツ",
+      "volume_approx": "200+"
+    },
+    {
       "rank": 7,
-      "keyword": "doge",
-      "category": "経済・投資",
+      "keyword": "日本スケート連盟",
+      "category": "スポーツ",
       "volume_approx": "200+"
     },
     {
       "rank": 8,
-      "keyword": "大晦日 天気",
-      "category": "社会・ニュース",
-      "volume_approx": "1000+"
+      "keyword": "久米宏",
+      "category": "エンタメ",
+      "volume_approx": "500+"
     },
     {
       "rank": 9,
-      "keyword": "vivant 年末 年始",
-      "category": "エンタメ",
-      "volume_approx": "100+"
+      "keyword": "無印 福缶",
+      "category": "ライフスタイル",
+      "volume_approx": "200+"
     },
     {
       "rank": 10,
-      "keyword": "大泉洋",
-      "category": "エンタメ",
-      "volume_approx": "2000+"
+      "keyword": "ダイハツハイゼットトラック",
+      "category": "経済・投資",
+      "volume_approx": "10000+"
     }
   ]
 }
