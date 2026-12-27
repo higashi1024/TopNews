@@ -30,7 +30,13 @@ function request(url, { method = "GET", headers = {}, body = null, binary = fals
       const chunks = []; res.on("data", (c) => chunks.push(c));
       res.on("end", () => {
         const buf = Buffer.concat(chunks);
-        if (res.statusCode < 200 || res.statusCode >= 300) return reject(new Error(`HTTP ${res.statusCode}`));
+        if (res.statusCode < 200 || res.statusCode >= 300) {
+          // Google が返す理由(error / error_description など)を、短く添える。秘密の値は含まれない
+          let why = "";
+          try { const j = JSON.parse(buf.toString("utf8")); const e = j.error; why = [typeof e === "string" ? e : e && (e.status || e.message), j.error_description].filter(Boolean).join(" / ").slice(0, 160); } catch (_) {}
+          const where = String(url).includes("oauth2.googleapis.com") ? "(認証)" : "(ドライブ)";
+          return reject(new Error(`HTTP ${res.statusCode}${where}${why ? " " + why : ""}`));
+        }
         resolve(binary ? buf : buf.toString("utf8"));
       });
     });
