@@ -1,66 +1,66 @@
 {
   "date": "2026-12-28",
-  "updated_at": "2026-12-28T09:33:07.163+09:00",
+  "updated_at": "2026-12-28T13:37:38.439+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "マンチェスター・シティfc",
-      "category": "スポーツ",
-      "volume_approx": "200+"
+      "keyword": "今年 イチバン 聴い た 歌 歌唱 曲",
+      "category": "エンタメ",
+      "volume_approx": "1000+"
     },
     {
       "rank": 2,
-      "keyword": "京都新聞",
-      "category": "社会・ニュース",
-      "volume_approx": "100+"
+      "keyword": "ウィンターカップ 2026",
+      "category": "スポーツ",
+      "volume_approx": "5000+"
     },
     {
       "rank": 3,
-      "keyword": "帰省ラッシュ",
-      "category": "社会・ニュース",
-      "volume_approx": "100+"
+      "keyword": "徹子の部屋",
+      "category": "エンタメ",
+      "volume_approx": "1000+"
     },
     {
       "rank": 4,
-      "keyword": "株 年末年始",
-      "category": "経済・投資",
-      "volume_approx": "100+"
+      "keyword": "南原清隆",
+      "category": "エンタメ",
+      "volume_approx": "200+"
     },
     {
       "rank": 5,
-      "keyword": "島田明",
-      "category": "テクノロジー",
+      "keyword": "ウマ娘 ガチャ",
+      "category": "エンタメ",
       "volume_approx": "100+"
     },
     {
       "rank": 6,
-      "keyword": "原 辰徳",
+      "keyword": "黒柳徹子",
+      "category": "エンタメ",
+      "volume_approx": "1000+"
+    },
+    {
+      "rank": 7,
+      "keyword": "ウインターカップ2026 速報",
       "category": "スポーツ",
       "volume_approx": "200+"
     },
     {
-      "rank": 7,
-      "keyword": "鈴木奈穂子",
-      "category": "エンタメ",
-      "volume_approx": "200+"
-    },
-    {
       "rank": 8,
-      "keyword": "玉川徹",
-      "category": "エンタメ",
-      "volume_approx": "2000+"
+      "keyword": "武者 陵司",
+      "category": "経済・投資",
+      "volume_approx": "500+"
     },
     {
       "rank": 9,
-      "keyword": "滝川クリステル",
-      "category": "社会・ニュース",
+      "keyword": "住之江競艇",
+      "category": "グルメ",
       "volume_approx": "1000+"
     },
     {
       "rank": 10,
-      "keyword": "封鎖",
+      "keyword": "愛子内親王",
       "category": "社会・ニュース",
-      "volume_approx": "100+"
+      "volume_approx": "1000+"
     }
   ]
 }
