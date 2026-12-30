@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-31",
+  "updated_at": "2026-12-31T03:14:09.966+09:00",
+  "trends": [
+    {
+      "rank": 1,
+      "keyword": "不適切にもほどがある",
+      "category": "エンタメ",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 2,
+      "keyword": "中村ゆり",
+      "category": "社会・ニュース",
+      "volume_approx": "5000+"
+    },
+    {
+      "rank": 3,
+      "keyword": "새해 전야",
+      "category": "社会・ニュース",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 4,
+      "keyword": "ヴィニシウス",
+      "category": "スポーツ",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 5,
+      "keyword": "堂林翔太",
+      "category": "スポーツ",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 6,
+      "keyword": "リフォーム",
+      "category": "ライフスタイル",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 7,
+      "keyword": "年越し",
+      "category": "ライフスタイル",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 8,
+      "keyword": "カウントダウンライブ",
+      "category": "ライフスタイル",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 9,
+      "keyword": "跨年夜",
+      "category": "ライフスタイル",
+      "volume_approx": "1000+"
+    },
+    {
+      "rank": 10,
+      "keyword": "レーシングドライバー",
+      "category": "エンタメ",
+      "volume_approx": "100+"
+    }
+  ]
+}
