@@ -1,66 +1,66 @@
 {
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T09:17:22.040+09:00",
+  "updated_at": "2026-12-31T16:39:09.699+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "長嶋 一茂",
+      "keyword": "松井珠理奈",
       "category": "エンタメ",
-      "volume_approx": "1000+"
-    },
-    {
-      "rank": 2,
-      "keyword": "年末ジャンボ",
-      "category": "経済・投資",
-      "volume_approx": "10000+"
-    },
-    {
-      "rank": 3,
-      "keyword": "ドラえもん テレビ朝日",
-      "category": "エンタメ",
-      "volume_approx": "2000+"
-    },
-    {
-      "rank": 4,
-      "keyword": "徳山競艇",
-      "category": "スポーツ",
       "volume_approx": "200+"
     },
     {
-      "rank": 5,
-      "keyword": "中日スポーツ",
-      "category": "エンタメ",
-      "volume_approx": "100+"
+      "rank": 2,
+      "keyword": "アメリカ 国防 総省",
+      "category": "社会・ニュース",
+      "volume_approx": "500+"
     },
     {
-      "rank": 6,
-      "keyword": "高校サッカー 選手権 チケット",
-      "category": "スポーツ",
-      "volume_approx": "100+"
-    },
-    {
-      "rank": 7,
-      "keyword": "平山智加",
+      "rank": 3,
+      "keyword": "住之江競艇",
       "category": "スポーツ",
       "volume_approx": "5000+"
     },
     {
-      "rank": 8,
-      "keyword": "井岡一翔",
+      "rank": 4,
+      "keyword": "オートレース",
       "category": "スポーツ",
-      "volume_approx": "200+"
-    },
-    {
-      "rank": 9,
-      "keyword": "大 井町 町長",
-      "category": "社会・ニュース",
       "volume_approx": "2000+"
     },
     {
-      "rank": 10,
-      "keyword": "ヒコロヒー",
+      "rank": 5,
+      "keyword": "ガソリン",
+      "category": "経済・投資",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 6,
+      "keyword": "福島テレビ",
+      "category": "グルメ",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 7,
+      "keyword": "富澤 たけし",
       "category": "エンタメ",
       "volume_approx": "100+"
+    },
+    {
+      "rank": 8,
+      "keyword": "大晦日 電車",
+      "category": "ライフスタイル",
+      "volume_approx": "100+"
+    },
+    {
+      "rank": 9,
+      "keyword": "芸能事務所",
+      "category": "エンタメ",
+      "volume_approx": "5000+"
+    },
+    {
+      "rank": 10,
+      "keyword": "能登半島地震",
+      "category": "社会・ニュース",
+      "volume_approx": "200+"
     }
   ]
 }
