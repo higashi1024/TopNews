@@ -1,64 +1,64 @@
 {
   "date": "2026-12-31",
-  "updated_at": "2026-12-31T03:14:09.966+09:00",
+  "updated_at": "2026-12-31T09:17:22.040+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "不適切にもほどがある",
+      "keyword": "長嶋 一茂",
+      "category": "エンタメ",
+      "volume_approx": "1000+"
+    },
+    {
+      "rank": 2,
+      "keyword": "年末ジャンボ",
+      "category": "経済・投資",
+      "volume_approx": "10000+"
+    },
+    {
+      "rank": 3,
+      "keyword": "ドラえもん テレビ朝日",
+      "category": "エンタメ",
+      "volume_approx": "2000+"
+    },
+    {
+      "rank": 4,
+      "keyword": "徳山競艇",
+      "category": "スポーツ",
+      "volume_approx": "200+"
+    },
+    {
+      "rank": 5,
+      "keyword": "中日スポーツ",
       "category": "エンタメ",
       "volume_approx": "100+"
     },
     {
-      "rank": 2,
-      "keyword": "中村ゆり",
-      "category": "社会・ニュース",
-      "volume_approx": "5000+"
-    },
-    {
-      "rank": 3,
-      "keyword": "새해 전야",
-      "category": "社会・ニュース",
-      "volume_approx": "200+"
-    },
-    {
-      "rank": 4,
-      "keyword": "ヴィニシウス",
-      "category": "スポーツ",
-      "volume_approx": "100+"
-    },
-    {
-      "rank": 5,
-      "keyword": "堂林翔太",
-      "category": "スポーツ",
-      "volume_approx": "100+"
-    },
-    {
       "rank": 6,
-      "keyword": "リフォーム",
-      "category": "ライフスタイル",
+      "keyword": "高校サッカー 選手権 チケット",
+      "category": "スポーツ",
       "volume_approx": "100+"
     },
     {
       "rank": 7,
-      "keyword": "年越し",
-      "category": "ライフスタイル",
-      "volume_approx": "100+"
+      "keyword": "平山智加",
+      "category": "スポーツ",
+      "volume_approx": "5000+"
     },
     {
       "rank": 8,
-      "keyword": "カウントダウンライブ",
-      "category": "ライフスタイル",
-      "volume_approx": "100+"
+      "keyword": "井岡一翔",
+      "category": "スポーツ",
+      "volume_approx": "200+"
     },
     {
       "rank": 9,
-      "keyword": "跨年夜",
-      "category": "ライフスタイル",
-      "volume_approx": "1000+"
+      "keyword": "大 井町 町長",
+      "category": "社会・ニュース",
+      "volume_approx": "2000+"
     },
     {
       "rank": 10,
-      "keyword": "レーシングドライバー",
+      "keyword": "ヒコロヒー",
       "category": "エンタメ",
       "volume_approx": "100+"
     }
