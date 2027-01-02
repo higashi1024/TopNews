@@ -1,65 +1,65 @@
 {
   "date": "2027-01-02",
-  "updated_at": "2027-01-02T09:26:15.816+09:00",
+  "updated_at": "2027-01-02T16:27:56.829+09:00",
   "trends": [
     {
       "rank": 1,
-      "keyword": "八村塁",
+      "keyword": "レバンガ北海道",
       "category": "スポーツ",
-      "volume_approx": "1000+"
+      "volume_approx": "200+"
     },
     {
       "rank": 2,
-      "keyword": "スプートニク・ショック",
-      "category": "社会・ニュース",
-      "volume_approx": "200+"
+      "keyword": "佐藤浩市",
+      "category": "エンタメ",
+      "volume_approx": "10000+"
     },
     {
       "rank": 3,
-      "keyword": "春高校バレー 2027",
-      "category": "スポーツ",
-      "volume_approx": "100+"
+      "keyword": "さんま",
+      "category": "エンタメ",
+      "volume_approx": "5000+"
     },
     {
       "rank": 4,
-      "keyword": "金融資産",
-      "category": "経済・投資",
-      "volume_approx": "500+"
+      "keyword": "仲野太賀",
+      "category": "エンタメ",
+      "volume_approx": "5000+"
     },
     {
       "rank": 5,
-      "keyword": "観月あこ",
-      "category": "エンタメ",
-      "volume_approx": "200+"
+      "keyword": "奈良岡 功 大 結婚",
+      "category": "スポーツ",
+      "volume_approx": "500+"
     },
     {
       "rank": 6,
-      "keyword": "ラプターズ 対 クリッパーズ",
-      "category": "スポーツ",
-      "volume_approx": "200+"
-    },
-    {
-      "rank": 7,
-      "keyword": "箱根駅伝コースマップ",
-      "category": "スポーツ",
-      "volume_approx": "100+"
-    },
-    {
-      "rank": 8,
-      "keyword": "萩野公介",
+      "keyword": "藤田敦史",
       "category": "スポーツ",
       "volume_approx": "5000+"
     },
     {
+      "rank": 7,
+      "keyword": "馬",
+      "category": "スポーツ",
+      "volume_approx": "500+"
+    },
+    {
+      "rank": 8,
+      "keyword": "カイル・タッカー",
+      "category": "スポーツ",
+      "volume_approx": "500+"
+    },
+    {
       "rank": 9,
-      "keyword": "続編",
+      "keyword": "アベンジャーズ/シークレットウォーズ",
       "category": "エンタメ",
       "volume_approx": "200+"
     },
     {
       "rank": 10,
-      "keyword": "徳山競艇",
-      "category": "スポーツ",
+      "keyword": "常磐道 事故",
+      "category": "社会・ニュース",
       "volume_approx": "200+"
     }
   ]
